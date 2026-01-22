@@ -1,201 +1,264 @@
 /* pages/index/index.wxss */
 .container {
   min-height: 100vh;
-  background-color: #f5f5f5;
-  padding-bottom: 120rpx;
+  background-color: var(--color-bg-secondary);
+  padding-bottom: 180rpx;
 }
 
-/* 天气栏 */
+/* 天气栏 - 优化版 */
 .weather-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24rpx 30rpx;
-  background: linear-gradient(135deg, #4CAF50, #8BC34A);
-  color: #fff;
+  padding: 28rpx 32rpx;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: var(--color-text-inverse);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  margin-bottom: var(--spacing-md);
 }
 
 .weather-bar.bad-weather {
-  background: linear-gradient(135deg, #FF9800, #FFC107);
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
 }
 
 .weather-left {
   display: flex;
   align-items: center;
-  gap: 16rpx;
+  gap: var(--spacing-sm);
 }
 
 .weather-icon {
-  font-size: 40rpx;
+  font-size: 44rpx;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0,0,0,0.1));
 }
 
 .weather-temp {
-  font-size: 36rpx;
-  font-weight: 600;
+  font-size: 40rpx;
+  font-weight: var(--font-weight-bold);
 }
 
 .weather-type {
-  font-size: 28rpx;
+  font-size: var(--font-size-sm);
   opacity: 0.9;
 }
 
+.weather-right {
+  display: flex;
+  align-items: center;
+}
+
 .weather-tip {
-  background: rgba(255, 255, 255, 0.3);
-  padding: 8rpx 20rpx;
-  border-radius: 20rpx;
-  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10rpx);
+  padding: 10rpx 20rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 /* 主操作区 */
 .action-section {
-  padding: 30rpx;
+  padding: 0 var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
 }
 
 .main-action {
   text-align: center;
-  padding: 50rpx 30rpx;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAF9 100%);
+  border: 2rpx solid var(--color-border-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-action::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6rpx;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
 }
 
 .action-icon {
-  font-size: 80rpx;
-  margin-bottom: 20rpx;
+  font-size: 88rpx;
+  margin-bottom: var(--spacing-md);
+  filter: drop-shadow(0 4rpx 8rpx rgba(0,0,0,0.1));
 }
 
 .action-title {
-  font-size: 40rpx;
-  font-weight: 600;
-  color: #4CAF50;
-  margin-bottom: 12rpx;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
 }
 
 .driver-action .action-title {
-  color: #2196F3;
+  color: var(--color-info);
 }
 
 .action-desc {
-  font-size: 28rpx;
-  color: #999;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
 }
 
 .quick-actions {
   display: flex;
   justify-content: center;
-  margin-top: 20rpx;
+  margin-top: var(--spacing-md);
 }
 
 .quick-btn {
   display: flex;
   align-items: center;
-  gap: 8rpx;
-  padding: 16rpx 30rpx;
-  background: #fff;
-  border-radius: 30rpx;
-  font-size: 26rpx;
-  color: #666;
-  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.08);
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid var(--color-border-light);
+  transition: all var(--transition-normal);
+}
+
+.quick-btn:active {
+  background: var(--color-bg-tertiary);
+  transform: scale(0.98);
 }
 
 /* 区块 */
 .section {
-  padding: 0 30rpx;
-  margin-bottom: 30rpx;
+  padding: 0 var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
 }
 
 .section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20rpx;
+  margin-bottom: var(--spacing-md);
+  padding: 0 var(--spacing-xs);
 }
 
 .section-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .section-count {
-  font-size: 26rpx;
-  color: #999;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-tertiary);
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-full);
 }
 
 /* 订单列表 */
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
 .order-item {
-  margin-bottom: 20rpx;
+  margin: 0;
+  padding: var(--spacing-lg);
+  position: relative;
+}
+
+.order-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--spacing-lg);
+  bottom: var(--spacing-lg);
+  width: 6rpx;
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border-radius: var(--radius-full);
 }
 
 .order-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 20rpx;
+  margin-bottom: var(--spacing-md);
 }
 
 .order-user {
   display: flex;
   flex-direction: column;
+  gap: 4rpx;
 }
 
 .user-name {
-  font-size: 32rpx;
-  font-weight: 500;
-  color: #333;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .user-dept {
-  font-size: 24rpx;
-  color: #999;
-  margin-top: 4rpx;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
 }
 
 .order-time {
-  font-size: 26rpx;
-  color: #4CAF50;
-  background: #E8F5E9;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  background: var(--color-primary-bg);
   padding: 8rpx 16rpx;
-  border-radius: 8rpx;
+  border-radius: var(--radius-sm);
 }
 
-/* 路线 */
+/* 路线 - 优化版 */
 .order-route {
   display: flex;
   align-items: center;
-  padding: 20rpx;
-  background: #f8f8f8;
-  border-radius: 12rpx;
+  padding: var(--spacing-md);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  gap: var(--spacing-sm);
 }
 
 .route-point {
   display: flex;
   align-items: center;
-  gap: 12rpx;
+  gap: var(--spacing-sm);
+  flex: 1;
 }
 
 .route-dot {
   width: 20rpx;
   height: 20rpx;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .route-dot.start {
-  background: #4CAF50;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  box-shadow: 0 2rpx 8rpx rgba(46, 139, 87, 0.3);
 }
 
 .route-dot.end {
-  background: #F44336;
+  background: linear-gradient(135deg, var(--color-error), #F87171);
+  box-shadow: 0 2rpx 8rpx rgba(239, 68, 68, 0.3);
 }
 
 .route-name {
-  font-size: 28rpx;
-  color: #333;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 .route-line {
-  flex: 1;
+  width: 60rpx;
   height: 2rpx;
-  background: #ddd;
-  margin: 0 20rpx;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-error));
   position: relative;
+  flex-shrink: 0;
 }
 
 .route-line::after {
@@ -204,44 +267,53 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  color: #ddd;
-  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+  font-size: 20rpx;
+  background: var(--color-bg-tertiary);
+  padding: 0 4rpx;
 }
 
 .order-footer {
-  margin-top: 16rpx;
+  margin-top: var(--spacing-sm);
 }
 
 .order-remark {
-  font-size: 26rpx;
-  color: #999;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-secondary);
+  padding: 8rpx 12rpx;
+  border-radius: var(--radius-sm);
+  display: inline-block;
 }
 
 .btn-accept {
-  margin-top: 20rpx;
-  background: #4CAF50;
-  color: #fff;
+  margin-top: var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: var(--color-text-inverse);
   border: none;
-  border-radius: 8rpx;
-  font-size: 30rpx;
-  height: 72rpx;
-  line-height: 72rpx;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  height: 80rpx;
+  line-height: 80rpx;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-accept:active {
-  background: #388E3C;
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  transform: scale(0.98);
 }
 
-/* 排行榜 */
+/* 排行榜 - 优化版 */
 .rank-list {
-  padding: 10rpx 24rpx;
+  padding: var(--spacing-sm) var(--spacing-md);
 }
 
 .rank-item {
   display: flex;
   align-items: center;
-  padding: 20rpx 0;
-  border-bottom: 1rpx solid #eee;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1rpx solid var(--color-border-light);
 }
 
 .rank-item:last-child {
@@ -249,44 +321,48 @@
 }
 
 .rank-index {
-  width: 48rpx;
-  height: 48rpx;
+  width: 52rpx;
+  height: 52rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f0f0f0;
+  background: var(--color-bg-tertiary);
   border-radius: 50%;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: #666;
-  margin-right: 20rpx;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-tertiary);
+  margin-right: var(--spacing-md);
+  flex-shrink: 0;
 }
 
 .rank-index.top {
-  background: #FFC107;
-  color: #fff;
+  background: linear-gradient(135deg, #FFD700, #FFA000);
+  color: var(--color-text-inverse);
+  box-shadow: 0 2rpx 8rpx rgba(255, 160, 0, 0.3);
 }
 
 .rank-info {
   flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
 }
 
 .rank-name {
-  font-size: 30rpx;
-  color: #333;
-  font-weight: 500;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 .rank-dept {
-  font-size: 24rpx;
-  color: #999;
-  margin-left: 16rpx;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
 }
 
 .rank-points {
-  font-size: 28rpx;
-  color: #4CAF50;
-  font-weight: 600;
+  font-size: var(--font-size-md);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
 }
 
 /* 空状态 */
@@ -294,15 +370,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 60rpx;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  margin: 0 var(--spacing-md);
 }
 
 .empty-icon {
-  font-size: 80rpx;
-  margin-bottom: 20rpx;
+  font-size: 100rpx;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
 }
 
 .empty-text {
-  font-size: 28rpx;
-  color: #999;
+  font-size: var(--font-size-base);
+  color: var(--color-text-tertiary);
 }

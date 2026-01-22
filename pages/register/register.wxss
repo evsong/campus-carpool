@@ -1,34 +1,55 @@
 /* pages/register/register.wxss */
 .container {
   min-height: 100vh;
-  padding: 40rpx 30rpx;
-  background-color: #f5f5f5;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background-color: var(--color-bg-secondary);
 }
 
 .header {
   text-align: center;
-  padding: 40rpx 0;
+  padding: var(--spacing-xl) 0;
+}
+
+.logo-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 auto var(--spacing-lg);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.logo-icon {
+  font-size: 64rpx;
 }
 
 .title {
-  font-size: 44rpx;
-  font-weight: 600;
-  color: #333;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
 }
 
 .subtitle {
-  font-size: 28rpx;
-  color: #999;
-  margin-top: 16rpx;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-sm);
 }
 
+/* 表单卡片 */
 .form-card {
-  margin-top: 30rpx;
+  margin-top: var(--spacing-lg);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .form-item {
-  padding: 24rpx 0;
-  border-bottom: 1rpx solid #eee;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1rpx solid var(--color-border-light);
 }
 
 .form-item:last-child {
@@ -36,22 +57,36 @@
 }
 
 .form-label {
-  font-size: 28rpx;
-  color: #666;
-  margin-bottom: 16rpx;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .required {
-  color: #F44336;
+  color: var(--color-error);
+  margin-left: 4rpx;
 }
 
 .form-input {
   width: 100%;
-  height: 72rpx;
-  padding: 0 20rpx;
-  background-color: #f8f8f8;
-  border-radius: 8rpx;
-  font-size: 30rpx;
+  height: 88rpx;
+  padding: 0 var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  border: 2rpx solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.form-input:focus {
+  background-color: var(--color-bg-primary);
+  border-color: var(--color-primary);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-tertiary);
 }
 
 .form-picker {
@@ -59,22 +94,29 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 72rpx;
-  padding: 0 20rpx;
-  background-color: #f8f8f8;
-  border-radius: 8rpx;
-  font-size: 30rpx;
+  height: 88rpx;
+  padding: 0 var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  border: 2rpx solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.form-picker.placeholder {
+  color: var(--color-text-tertiary);
 }
 
 .arrow {
-  color: #999;
-  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-lg);
 }
 
 /* 角色选择 */
 .role-selector {
   display: flex;
-  gap: 20rpx;
+  gap: var(--spacing-md);
 }
 
 .role-option {
@@ -82,37 +124,92 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30rpx 20rpx;
-  background-color: #f8f8f8;
-  border-radius: 12rpx;
+  padding: var(--spacing-lg) var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-lg);
   border: 2rpx solid transparent;
-  transition: all 0.3s;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.role-option:active {
+  transform: scale(0.98);
 }
 
 .role-option.active {
-  background-color: #E8F5E9;
-  border-color: #4CAF50;
+  background: linear-gradient(135deg, var(--color-primary-bg), #E8F5E9);
+  border-color: var(--color-primary);
+}
+
+.role-option.active::before {
+  content: '✓';
+  position: absolute;
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  width: 36rpx;
+  height: 36rpx;
+  background: var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-text-inverse);
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-option.driver.active {
+  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  border-color: var(--color-info);
+}
+
+.role-option.driver.active::before {
+  background: var(--color-info);
 }
 
 .role-icon {
-  font-size: 48rpx;
-  margin-bottom: 12rpx;
+  font-size: 56rpx;
+  margin-bottom: var(--spacing-sm);
 }
 
 .role-name {
-  font-size: 30rpx;
-  font-weight: 500;
-  color: #333;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .role-desc {
-  font-size: 24rpx;
-  color: #999;
-  margin-top: 8rpx;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-xs);
+  text-align: center;
 }
 
 .role-option.active .role-name {
-  color: #4CAF50;
+  color: var(--color-primary);
+}
+
+.role-option.driver.active .role-name {
+  color: var(--color-info);
+}
+
+/* 车辆信息区域 */
+.car-section {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  border-radius: var(--radius-lg);
+  border: 1rpx solid rgba(59, 130, 246, 0.2);
+}
+
+.car-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-info);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-md);
 }
 
 /* 提示 */
@@ -120,19 +217,57 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 30rpx;
-  font-size: 26rpx;
-  color: #999;
+  padding: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
 }
 
 .tips-icon {
-  margin-right: 10rpx;
+  margin-right: var(--spacing-xs);
+  font-size: var(--font-size-md);
 }
 
 /* 提交按钮 */
+.submit-section {
+  margin-top: var(--spacing-xl);
+}
+
 .btn-submit {
   width: 100%;
-  margin-top: 20rpx;
-  height: 88rpx;
-  line-height: 88rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-fast);
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+}
+
+.btn-submit.disabled {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-tertiary);
+  box-shadow: none;
+}
+
+/* 协议 */
+.agreement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.agreement-link {
+  color: var(--color-primary);
+  margin-left: var(--spacing-xs);
 }

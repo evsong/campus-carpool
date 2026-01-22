@@ -1,27 +1,29 @@
 /* pages/request/request.wxss */
 .container {
   min-height: 100vh;
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-secondary);
   padding-bottom: 200rpx;
 }
 
 .header {
-  padding: 30rpx;
-  background: #fff;
+  padding: var(--spacing-lg);
+  background: var(--color-bg-primary);
+  border-bottom: 1rpx solid var(--color-border-light);
 }
 
 .title {
-  font-size: 36rpx;
-  font-weight: 600;
-  color: #333;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
 }
 
 /* 地图 */
 .map-section {
-  height: 300rpx;
-  margin: 20rpx 30rpx;
-  border-radius: 16rpx;
+  height: 280rpx;
+  margin: var(--spacing-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-md);
 }
 
 .map {
@@ -31,15 +33,16 @@
 
 /* 表单 */
 .form-section {
-  margin: 0 30rpx;
+  margin: 0 var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
 }
 
 .form-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1rpx solid var(--color-border-light);
 }
 
 .form-item:last-child {
@@ -49,96 +52,108 @@
 .form-left {
   display: flex;
   align-items: center;
-  gap: 16rpx;
+  gap: var(--spacing-sm);
 }
 
 .location-dot {
   width: 24rpx;
   height: 24rpx;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .location-dot.start {
-  background: #4CAF50;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  box-shadow: 0 2rpx 8rpx rgba(46, 139, 87, 0.3);
 }
 
 .location-dot.end {
-  background: #F44336;
+  background: linear-gradient(135deg, var(--color-error), #F87171);
+  box-shadow: 0 2rpx 8rpx rgba(239, 68, 68, 0.3);
 }
 
 .time-icon,
 .remark-icon {
-  font-size: 32rpx;
+  font-size: var(--font-size-md);
 }
 
 .form-label {
-  font-size: 30rpx;
-  color: #333;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 .form-right {
   display: flex;
   align-items: center;
-  gap: 10rpx;
+  gap: var(--spacing-sm);
 }
 
 .form-value {
-  font-size: 30rpx;
-  color: #333;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
 }
 
 .form-value.placeholder {
-  color: #999;
+  color: var(--color-text-tertiary);
 }
 
 .arrow {
-  font-size: 36rpx;
-  color: #ccc;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-tertiary);
 }
 
 /* 时间选择 */
 .time-selector {
   display: flex;
-  gap: 16rpx;
+  gap: var(--spacing-sm);
 }
 
 .time-option {
-  padding: 12rpx 24rpx;
-  background: #f5f5f5;
-  border-radius: 8rpx;
-  font-size: 26rpx;
-  color: #666;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border: 2rpx solid transparent;
+  transition: all var(--transition-fast);
 }
 
 .time-option.active {
-  background: #E8F5E9;
-  color: #4CAF50;
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 /* 预约时间 */
 .schedule-picker {
   display: flex;
-  gap: 30rpx;
+  gap: var(--spacing-lg);
+  padding-top: 0;
+  border-bottom: none;
 }
 
 .picker-item {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: #f8f8f8;
-  padding: 16rpx 20rpx;
-  border-radius: 8rpx;
+  background: var(--color-bg-tertiary);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  border: 1rpx solid var(--color-border-light);
 }
 
 .picker-label {
-  font-size: 24rpx;
-  color: #999;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
 }
 
 .picker-value {
-  font-size: 30rpx;
-  color: #333;
-  margin-top: 8rpx;
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  margin-top: var(--spacing-xs);
 }
 
 /* 备注 */
@@ -149,30 +164,40 @@
 
 .remark-input {
   width: 100%;
-  margin-top: 16rpx;
-  padding: 20rpx;
-  background: #f8f8f8;
-  border-radius: 8rpx;
-  font-size: 28rpx;
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  border: 2rpx solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.remark-input:focus {
+  background: var(--color-bg-primary);
+  border-color: var(--color-primary);
 }
 
 /* 天气提示 */
 .weather-tip {
   display: flex;
   align-items: center;
-  margin: 20rpx 30rpx;
-  padding: 20rpx;
-  background: #FFF3E0;
+  margin: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+  border: 1rpx solid #FCD34D;
 }
 
 .tip-icon {
-  font-size: 36rpx;
-  margin-right: 12rpx;
+  font-size: var(--font-size-lg);
+  margin-right: var(--spacing-sm);
 }
 
 .tip-text {
-  font-size: 26rpx;
-  color: #FF9800;
+  font-size: var(--font-size-sm);
+  color: var(--color-warning);
+  font-weight: var(--font-weight-medium);
 }
 
 /* 提交按钮 */
@@ -181,23 +206,26 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 20rpx 30rpx;
-  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
-  background: #fff;
-  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+  padding: var(--spacing-md) var(--spacing-lg);
+  padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
+  background: var(--color-bg-primary);
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.06);
+  border-top: 1rpx solid var(--color-border-light);
 }
 
 .btn-submit {
   width: 100%;
-  height: 88rpx;
-  line-height: 88rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-md);
 }
 
 .submit-tip {
   text-align: center;
-  font-size: 24rpx;
-  color: #999;
-  margin-top: 12rpx;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-sm);
 }
 
 /* 地点选择弹窗 */
@@ -216,7 +244,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4rpx);
 }
 
 .modal-content {
@@ -224,67 +253,86 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: #fff;
-  border-radius: 24rpx 24rpx 0 0;
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   max-height: 70vh;
   display: flex;
   flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 30rpx;
-  border-bottom: 1rpx solid #eee;
+  padding: var(--spacing-lg);
+  border-bottom: 1rpx solid var(--color-border-light);
 }
 
 .modal-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #333;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
 }
 
 .modal-close {
-  font-size: 48rpx;
-  color: #999;
+  font-size: 56rpx;
+  color: var(--color-text-tertiary);
   line-height: 1;
+  padding: var(--spacing-xs);
 }
 
 .modal-tip {
-  padding: 16rpx 30rpx;
-  background: #E3F2FD;
-  font-size: 26rpx;
-  color: #2196F3;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  font-size: var(--font-size-sm);
+  color: var(--color-info);
+  display: flex;
+  align-items: center;
 }
 
 .location-list {
   flex: 1;
-  padding: 10rpx 0;
+  padding: var(--spacing-sm) 0;
 }
 
 .location-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28rpx 30rpx;
+  padding: var(--spacing-lg);
+  transition: background-color var(--transition-fast);
 }
 
 .location-item:active {
-  background: #f5f5f5;
+  background: var(--color-bg-tertiary);
 }
 
 .location-item.selected {
-  background: #E8F5E9;
+  background: var(--color-primary-bg);
 }
 
 .location-name {
-  font-size: 30rpx;
-  color: #333;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+}
+
+.location-item.selected .location-name {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 .location-check {
-  color: #4CAF50;
-  font-size: 32rpx;
-  font-weight: 600;
+  color: var(--color-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
 }

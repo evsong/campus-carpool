@@ -9,13 +9,13 @@
   ],
   "window": {
     "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarBackgroundColor": "#2E8B57",
     "navigationBarTitleText": "校园拼车助手",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#4CAF50",
+    "color": "#8A9B92",
+    "selectedColor": "#2E8B57",
     "backgroundColor": "#ffffff",
     "borderStyle": "black",
     "list": [
