@@ -1,0 +1,290 @@
+/* pages/request/request.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 200rpx;
+}
+
+.header {
+  padding: 30rpx;
+  background: #fff;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 地图 */
+.map-section {
+  height: 300rpx;
+  margin: 20rpx 30rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+/* 表单 */
+.form-section {
+  margin: 0 30rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.location-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+}
+
+.location-dot.start {
+  background: #4CAF50;
+}
+
+.location-dot.end {
+  background: #F44336;
+}
+
+.time-icon,
+.remark-icon {
+  font-size: 32rpx;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.form-right {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.form-value {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.form-value.placeholder {
+  color: #999;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+/* 时间选择 */
+.time-selector {
+  display: flex;
+  gap: 16rpx;
+}
+
+.time-option {
+  padding: 12rpx 24rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.time-option.active {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+/* 预约时间 */
+.schedule-picker {
+  display: flex;
+  gap: 30rpx;
+}
+
+.picker-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f8f8f8;
+  padding: 16rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.picker-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.picker-value {
+  font-size: 30rpx;
+  color: #333;
+  margin-top: 8rpx;
+}
+
+/* 备注 */
+.remark-item {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.remark-input {
+  width: 100%;
+  margin-top: 16rpx;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+/* 天气提示 */
+.weather-tip {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 30rpx;
+  padding: 20rpx;
+  background: #FFF3E0;
+}
+
+.tip-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: #FF9800;
+}
+
+/* 提交按钮 */
+.submit-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.btn-submit {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+}
+
+.submit-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+/* 地点选择弹窗 */
+.location-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 48rpx;
+  color: #999;
+  line-height: 1;
+}
+
+.modal-tip {
+  padding: 16rpx 30rpx;
+  background: #E3F2FD;
+  font-size: 26rpx;
+  color: #2196F3;
+}
+
+.location-list {
+  flex: 1;
+  padding: 10rpx 0;
+}
+
+.location-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 30rpx;
+}
+
+.location-item:active {
+  background: #f5f5f5;
+}
+
+.location-item.selected {
+  background: #E8F5E9;
+}
+
+.location-name {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.location-check {
+  color: #4CAF50;
+  font-size: 32rpx;
+  font-weight: 600;
+}

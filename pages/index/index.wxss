@@ -1,0 +1,308 @@
+/* pages/index/index.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+/* 天气栏 */
+.weather-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 30rpx;
+  background: linear-gradient(135deg, #4CAF50, #8BC34A);
+  color: #fff;
+}
+
+.weather-bar.bad-weather {
+  background: linear-gradient(135deg, #FF9800, #FFC107);
+}
+
+.weather-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.weather-icon {
+  font-size: 40rpx;
+}
+
+.weather-temp {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.weather-type {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.weather-tip {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 主操作区 */
+.action-section {
+  padding: 30rpx;
+}
+
+.main-action {
+  text-align: center;
+  padding: 50rpx 30rpx;
+}
+
+.action-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #4CAF50;
+  margin-bottom: 12rpx;
+}
+
+.driver-action .action-title {
+  color: #2196F3;
+}
+
+.action-desc {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+
+.quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 30rpx;
+  background: #fff;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #666;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.08);
+}
+
+/* 区块 */
+.section {
+  padding: 0 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 订单列表 */
+.order-item {
+  margin-bottom: 20rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.order-user {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.user-dept {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.order-time {
+  font-size: 26rpx;
+  color: #4CAF50;
+  background: #E8F5E9;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+/* 路线 */
+.order-route {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.route-point {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.route-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+}
+
+.route-dot.start {
+  background: #4CAF50;
+}
+
+.route-dot.end {
+  background: #F44336;
+}
+
+.route-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.route-line {
+  flex: 1;
+  height: 2rpx;
+  background: #ddd;
+  margin: 0 20rpx;
+  position: relative;
+}
+
+.route-line::after {
+  content: '→';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ddd;
+  font-size: 24rpx;
+}
+
+.order-footer {
+  margin-top: 16rpx;
+}
+
+.order-remark {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.btn-accept {
+  margin-top: 20rpx;
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+}
+
+.btn-accept:active {
+  background: #388E3C;
+}
+
+/* 排行榜 */
+.rank-list {
+  padding: 10rpx 24rpx;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-index {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  border-radius: 50%;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.rank-index.top {
+  background: #FFC107;
+  color: #fff;
+}
+
+.rank-info {
+  flex: 1;
+}
+
+.rank-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.rank-dept {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 16rpx;
+}
+
+.rank-points {
+  font-size: 28rpx;
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}

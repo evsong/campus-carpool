@@ -1,0 +1,101 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 天气栏 -->
+  <view class="weather-bar {{isBadWeather ? 'bad-weather' : ''}}">
+    <view class="weather-left">
+      <text class="weather-icon">{{weatherIcon}}</text>
+      <text class="weather-temp">{{weather.temperature}}°C</text>
+      <text class="weather-type">{{weather.type}}</text>
+    </view>
+    <view class="weather-right" wx:if="{{isBadWeather}}">
+      <text class="weather-tip">积分翻倍中</text>
+    </view>
+  </view>
+
+  <!-- 主操作区 -->
+  <view class="action-section">
+    <view class="main-action card" bindtap="goToRequest" wx:if="{{!isDriver}}">
+      <view class="action-icon">🚗</view>
+      <view class="action-title">我要搭车</view>
+      <view class="action-desc">发起用车请求，等待车主接单</view>
+    </view>
+
+    <view class="main-action card driver-action" wx:if="{{isDriver}}">
+      <view class="action-icon">🚙</view>
+      <view class="action-title">我来接人</view>
+      <view class="action-desc">查看下方请求，选择接单</view>
+    </view>
+
+    <!-- 乘客也能看到的快捷入口 -->
+    <view class="quick-actions" wx:if="{{!isDriver}}">
+      <view class="quick-btn" bindtap="switchToDriver">
+        <text>🔄</text>
+        <text>切换为车主</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待接单列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">待接单请求</text>
+      <text class="section-count">{{pendingOrders.length}}个</text>
+    </view>
+
+    <view class="order-list" wx:if="{{pendingOrders.length > 0}}">
+      <view class="order-item card" wx:for="{{pendingOrders}}" wx:key="_id" bindtap="goToOrder" data-id="{{item._id}}">
+        <view class="order-header">
+          <view class="order-user">
+            <text class="user-name">{{item.passengerName}}</text>
+            <text class="user-dept">{{item.passengerDepartment}}</text>
+          </view>
+          <view class="order-time">{{item.departureTimeText}}</view>
+        </view>
+        <view class="order-route">
+          <view class="route-point">
+            <text class="route-dot start"></text>
+            <text class="route-name">{{item.startLocation.name}}</text>
+          </view>
+          <view class="route-line"></view>
+          <view class="route-point">
+            <text class="route-dot end"></text>
+            <text class="route-name">{{item.endLocation.name}}</text>
+          </view>
+        </view>
+        <view class="order-footer" wx:if="{{item.remark}}">
+          <text class="order-remark">备注: {{item.remark}}</text>
+        </view>
+        <button class="btn-accept" wx:if="{{isDriver}}" catchtap="acceptOrder" data-id="{{item._id}}">
+          接单
+        </button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无待接单请求</text>
+    </view>
+  </view>
+
+  <!-- 排行榜 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">本月热心车主 Top5</text>
+    </view>
+
+    <view class="rank-list card" wx:if="{{rankList.length > 0}}">
+      <view class="rank-item" wx:for="{{rankList}}" wx:key="_id">
+        <view class="rank-index {{index < 3 ? 'top' : ''}}">{{index + 1}}</view>
+        <view class="rank-info">
+          <text class="rank-name">{{item.name}}</text>
+          <text class="rank-dept">{{item.department}}</text>
+        </view>
+        <view class="rank-points">{{item.monthPoints}}分</view>
+      </view>
+    </view>
+
+    <view class="empty-state card" wx:else>
+      <text class="empty-text">暂无排行数据</text>
+    </view>
+  </view>
+</view>

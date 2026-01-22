@@ -1,0 +1,94 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="profile-card">
+    <view class="profile-header">
+      <view class="avatar">{{userInfo.name ? userInfo.name[0] : '?'}}</view>
+      <view class="user-info">
+        <view class="user-name">{{userInfo.name}}</view>
+        <view class="user-dept">{{userInfo.department}}</view>
+      </view>
+      <view class="role-badge {{isDriver ? 'driver' : 'passenger'}}">
+        {{isDriver ? '车主' : '乘客'}}
+      </view>
+    </view>
+
+    <!-- 积分信息 -->
+    <view class="points-section">
+      <view class="points-item">
+        <view class="points-value">{{userInfo.points || 0}}</view>
+        <view class="points-label">总积分</view>
+      </view>
+      <view class="points-divider"></view>
+      <view class="points-item">
+        <view class="points-value">{{userInfo.monthPoints || 0}}</view>
+        <view class="points-label">本月积分</view>
+      </view>
+      <view class="points-divider"></view>
+      <view class="points-item">
+        <view class="points-value">{{tripCount}}</view>
+        <view class="points-label">{{isDriver ? '接送次数' : '搭车次数'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section card">
+    <view class="menu-item" bindtap="goToHistory">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">历史记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-item" bindtap="switchRole">
+      <text class="menu-icon">🔄</text>
+      <text class="menu-text">切换为{{isDriver ? '乘客' : '车主'}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-item" bindtap="editProfile">
+      <text class="menu-icon">✏️</text>
+      <text class="menu-text">编辑资料</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 车主信息 -->
+  <view class="menu-section card" wx:if="{{isDriver}}">
+    <view class="section-title">车辆信息</view>
+    <view class="car-info">
+      <view class="car-item">
+        <text class="car-label">车牌号</text>
+        <text class="car-value">{{userInfo.carNumber || '未填写'}}</text>
+      </view>
+      <view class="car-item">
+        <text class="car-label">可搭载人数</text>
+        <text class="car-value">{{userInfo.seats || 3}}人</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="menu-section card">
+    <view class="menu-item" bindtap="showAbout">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-item" bindtap="contactAdmin">
+      <text class="menu-icon">📞</text>
+      <text class="menu-text">联系管理员</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 积分兑换入口 -->
+  <view class="exchange-card card">
+    <view class="exchange-icon">🎁</view>
+    <view class="exchange-content">
+      <view class="exchange-title">积分兑换</view>
+      <view class="exchange-desc">敬请期待，更多福利即将上线</view>
+    </view>
+  </view>
+</view>

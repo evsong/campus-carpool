@@ -1,0 +1,142 @@
+<!--pages/order/order.wxml-->
+<view class="container">
+  <!-- 状态栏 -->
+  <view class="status-bar {{statusClass}}">
+    <text class="status-icon">{{statusIcon}}</text>
+    <text class="status-text">{{statusText}}</text>
+    <text class="status-sub" wx:if="{{order.status === 'pending'}}">已通知{{driverCount}}位车主</text>
+  </view>
+
+  <!-- 地图 -->
+  <view class="map-section" wx:if="{{order.status === 'accepted' || order.status === 'ongoing'}}">
+    <map
+      id="orderMap"
+      class="map"
+      latitude="{{mapCenter.latitude}}"
+      longitude="{{mapCenter.longitude}}"
+      markers="{{markers}}"
+      polyline="{{polyline}}"
+      show-location="{{true}}"
+      scale="15"
+    ></map>
+    <view class="eta-info" wx:if="{{eta}}">
+      <text>预计 {{eta}} 到达</text>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-info card">
+    <view class="info-section">
+      <view class="info-title">路线信息</view>
+      <view class="route-info">
+        <view class="route-item">
+          <view class="route-dot start"></view>
+          <view class="route-content">
+            <text class="route-label">起点</text>
+            <text class="route-name">{{order.startLocation.name}}</text>
+          </view>
+        </view>
+        <view class="route-line-vertical"></view>
+        <view class="route-item">
+          <view class="route-dot end"></view>
+          <view class="route-content">
+            <text class="route-label">终点</text>
+            <text class="route-name">{{order.endLocation.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="info-title">出发时间</view>
+      <view class="info-value">{{order.isImmediate ? '即时出发' : departureTimeText}}</view>
+    </view>
+
+    <view class="info-section" wx:if="{{order.remark}}">
+      <view class="info-title">备注</view>
+      <view class="info-value">{{order.remark}}</view>
+    </view>
+  </view>
+
+  <!-- 乘客信息 (车主视角) -->
+  <view class="person-card card" wx:if="{{isDriver && order.passengerName}}">
+    <view class="person-header">
+      <text class="person-role">乘客信息</text>
+    </view>
+    <view class="person-info">
+      <view class="person-avatar">{{order.passengerName[0]}}</view>
+      <view class="person-detail">
+        <text class="person-name">{{order.passengerName}}</text>
+        <text class="person-dept">{{order.passengerDepartment}}</text>
+      </view>
+      <view class="person-actions">
+        <button class="btn-call" open-type="makePhoneCall" bindtap="callPassenger">
+          <text>📞 联系</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 车主信息 (乘客视角) -->
+  <view class="person-card card" wx:if="{{!isDriver && order.driverName}}">
+    <view class="person-header">
+      <text class="person-role">车主信息</text>
+    </view>
+    <view class="person-info">
+      <view class="person-avatar driver">{{order.driverName[0]}}</view>
+      <view class="person-detail">
+        <text class="person-name">{{order.driverName}}</text>
+        <text class="person-car" wx:if="{{order.driverCarNumber}}">车牌: {{order.driverCarNumber}}</text>
+      </view>
+      <view class="person-actions">
+        <button class="btn-call" bindtap="callDriver">
+          <text>📞 联系</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分信息 -->
+  <view class="points-card card" wx:if="{{order.status === 'completed' && order.pointsEarned}}">
+    <text class="points-icon">🎉</text>
+    <view class="points-info">
+      <text class="points-text">本次行程{{isDriver ? '获得' : '车主获得'}}</text>
+      <text class="points-value">+{{order.pointsEarned}} 积分</text>
+    </view>
+    <text class="points-badge" wx:if="{{order.weather && order.weather.isBadWeather}}">恶劣天气翻倍</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <!-- 等待中 - 乘客可取消 -->
+    <button class="btn-action btn-cancel" wx:if="{{!isDriver && order.status === 'pending'}}" bindtap="cancelOrder">
+      取消请求
+    </button>
+
+    <!-- 等待中 - 车主可接单 -->
+    <button class="btn-action btn-primary" wx:if="{{isDriver && order.status === 'pending'}}" bindtap="acceptOrder">
+      接单
+    </button>
+
+    <!-- 已接单 - 车主可标记到达 -->
+    <button class="btn-action btn-primary" wx:if="{{isDriver && order.status === 'accepted'}}" bindtap="markArrived">
+      我已到达上车点
+    </button>
+
+    <!-- 进行中 - 车主可完成 -->
+    <button class="btn-action btn-primary" wx:if="{{isDriver && order.status === 'ongoing'}}" bindtap="completeOrder">
+      已送达
+    </button>
+
+    <!-- 已完成 - 乘客可感谢 -->
+    <view class="thank-section" wx:if="{{!isDriver && order.status === 'completed' && !hasThanked}}">
+      <button class="btn-action btn-thank" bindtap="thankDriver">
+        👍 感谢车主
+      </button>
+    </view>
+
+    <view class="thanked-tip" wx:if="{{!isDriver && order.status === 'completed' && hasThanked}}">
+      已感谢车主 ❤️
+    </view>
+  </view>
+</view>
