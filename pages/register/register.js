@@ -78,53 +78,44 @@ Page({
 
     this.setData({ submitting: true });
 
-    const db = wx.cloud.database();
     const { name, phone, department, role, carNumber, seats } = this.data;
 
     const userData = {
+      _id: 'mock_user_' + Date.now(),
       name: name.trim(),
       phone,
       department: department.trim(),
       role,
-      points: 0,
-      monthPoints: 0,
-      createTime: db.serverDate(),
-      updateTime: db.serverDate()
+      points: 100,
+      monthPoints: 50,
+      createTime: new Date(),
+      updateTime: new Date()
     };
 
     // 车主额外信息
     if (role === 'driver') {
-      userData.carNumber = carNumber.trim();
+      userData.carNumber = carNumber.trim() || '粤A12345';
       userData.seats = seats;
     }
 
-    db.collection('users').add({
-      data: userData,
-      success: res => {
-        app.globalData.userInfo = {
-          _id: res._id,
-          ...userData
-        };
-        app.globalData.isRegistered = true;
-        app.globalData.isDriver = role === 'driver';
+    // 使用本地存储模拟注册（跳过云开发）
+    wx.setStorageSync('userInfo', userData);
+    wx.setStorageSync('isRegistered', true);
 
-        wx.showToast({
-          title: '注册成功',
-          icon: 'success',
-          duration: 1500,
-          complete: () => {
-            setTimeout(() => {
-              wx.switchTab({
-                url: '/pages/index/index'
-              });
-            }, 1500);
-          }
-        });
-      },
-      fail: err => {
-        console.error('注册失败', err);
-        wx.showToast({ title: '注册失败，请重试', icon: 'none' });
-        this.setData({ submitting: false });
+    app.globalData.userInfo = userData;
+    app.globalData.isRegistered = true;
+    app.globalData.isDriver = role === 'driver';
+
+    wx.showToast({
+      title: '注册成功',
+      icon: 'success',
+      duration: 1500,
+      complete: () => {
+        setTimeout(() => {
+          wx.switchTab({
+            url: '/pages/index/index'
+          });
+        }, 1500);
       }
     });
   }

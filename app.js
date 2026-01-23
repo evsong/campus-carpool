@@ -1,16 +1,15 @@
 // app.js
 App({
   onLaunch: function () {
-    if (!wx.cloud) {
-      console.error('请使用 2.2.3 或以上的基础库以使用云能力');
-    } else {
+    // 云开发初始化（可选，暂时跳过）
+    if (wx.cloud) {
       wx.cloud.init({
         env: 'your-env-id', // 替换为你的云开发环境ID
         traceUser: true,
       });
     }
 
-    // 获取用户信息
+    // 从本地存储获取用户信息（模拟模式）
     this.checkUserInfo();
   },
 
@@ -35,21 +34,14 @@ App({
   },
 
   checkUserInfo: function() {
-    const db = wx.cloud.database();
-    wx.cloud.callFunction({
-      name: 'login',
-      success: res => {
-        const openid = res.result.openid;
-        db.collection('users').where({
-          _openid: openid
-        }).get().then(res => {
-          if (res.data.length > 0) {
-            this.globalData.userInfo = res.data[0];
-            this.globalData.isRegistered = true;
-            this.globalData.isDriver = res.data[0].role === 'driver';
-          }
-        });
-      }
-    });
+    // 使用本地存储模拟（跳过云开发）
+    const userInfo = wx.getStorageSync('userInfo');
+    const isRegistered = wx.getStorageSync('isRegistered');
+
+    if (isRegistered && userInfo) {
+      this.globalData.userInfo = userInfo;
+      this.globalData.isRegistered = true;
+      this.globalData.isDriver = userInfo.role === 'driver';
+    }
   }
 });
