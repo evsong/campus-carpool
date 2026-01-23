@@ -28,7 +28,6 @@
 
 /* 表单卡片 */
 .form-card {
-  flex: 1;
   background: var(--color-bg-primary);
   border-radius: var(--radius-lg);
   padding: var(--spacing-sm) var(--spacing-md);
@@ -64,13 +63,6 @@
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   color: var(--color-text-primary);
-  border: 2rpx solid transparent;
-  transition: all var(--transition-fast);
-}
-
-.form-input:focus {
-  background-color: var(--color-bg-primary);
-  border-color: var(--color-primary);
 }
 
 .form-input::placeholder {
