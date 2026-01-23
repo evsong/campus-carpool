@@ -46,7 +46,7 @@
         <text class="detail-icon">💨</text>
         <view class="detail-content">
           <text class="detail-label">风力</text>
-          <text class="detail-value">3级</text>
+          <text class="detail-value">{{windScale}}</text>
         </view>
       </view>
       <view class="detail-divider"></view>
@@ -54,7 +54,7 @@
         <text class="detail-icon">💧</text>
         <view class="detail-content">
           <text class="detail-label">湿度</text>
-          <text class="detail-value">65%</text>
+          <text class="detail-value">{{humidity}}</text>
         </view>
       </view>
       <view class="detail-divider"></view>
@@ -62,7 +62,7 @@
         <text class="detail-icon">🌫️</text>
         <view class="detail-content">
           <text class="detail-label">空气</text>
-          <text class="detail-value">优</text>
+          <text class="detail-value">{{airQuality}}</text>
         </view>
       </view>
     </view>

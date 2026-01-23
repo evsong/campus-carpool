@@ -1,18 +1,23 @@
 // pages/index/index.js
 const app = getApp();
 const util = require('../../utils/util.js');
+const weatherApi = require('../../utils/weather.js');
 
 Page({
   data: {
     isDriver: false,
     weather: {
       type: '晴',
-      temperature: 25
+      temperature: 25,
+      humidity: '--',
+      windScale: '--',
+      airQuality: '--'
     },
     weatherIcon: '☀️',
     isBadWeather: false,
     pendingOrders: [],
-    rankList: []
+    rankList: [],
+    locationId: '101010100' // 默认北京，可根据定位更新
   },
 
   onLoad: function () {
@@ -52,27 +57,30 @@ Page({
   },
 
   loadWeather: function () {
-    return new Promise((resolve) => {
-      wx.cloud.callFunction({
-        name: 'getWeather',
-        success: res => {
-          if (res.result && res.result.weather) {
-            const weather = res.result.weather;
-            const isBadWeather = util.isBadWeather(weather);
-            const weatherIcon = this.getWeatherIcon(weather.type);
+    const location = this.data.locationId;
 
-            this.setData({
-              weather,
-              isBadWeather,
-              weatherIcon
-            });
-          }
-          resolve();
-        },
-        fail: () => {
-          resolve();
-        }
+    return Promise.all([
+      weatherApi.getWeatherNow(location),
+      weatherApi.getAirQuality(location).catch(() => null)
+    ]).then(([weatherData, airData]) => {
+      const weather = {
+        type: weatherData.text,
+        temperature: parseInt(weatherData.temp),
+        humidity: weatherData.humidity + '%',
+        windScale: weatherApi.getWindText(weatherData.windScale),
+        airQuality: airData ? airData.category : '优'
+      };
+
+      const isBadWeather = util.isBadWeather(weather);
+      const weatherIcon = weatherApi.getWeatherIcon(weatherData.icon);
+
+      this.setData({
+        weather,
+        isBadWeather,
+        weatherIcon
       });
+    }).catch((err) => {
+      console.error('天气获取失败:', err);
     });
   },
 

@@ -16,6 +16,18 @@ Component({
     isBadWeather: {
       type: Boolean,
       value: false
+    },
+    humidity: {
+      type: String,
+      value: '--'
+    },
+    windScale: {
+      type: String,
+      value: '--'
+    },
+    airQuality: {
+      type: String,
+      value: '--'
     }
   },
 

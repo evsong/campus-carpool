@@ -6,6 +6,9 @@
     weatherType="{{weather.type}}"
     weatherIcon="{{weatherIcon}}"
     isBadWeather="{{isBadWeather}}"
+    humidity="{{weather.humidity}}"
+    windScale="{{weather.windScale}}"
+    airQuality="{{weather.airQuality}}"
   />
 
   <!-- 主操作区 -->
