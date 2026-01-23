@@ -1,54 +1,42 @@
 /* pages/register/register.wxss */
 .container {
   min-height: 100vh;
-  padding: var(--spacing-xl) var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
   background-color: var(--color-bg-secondary);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
 
 .header {
   text-align: center;
-  padding: var(--spacing-xl) 0;
-}
-
-.logo-wrap {
-  width: 120rpx;
-  height: 120rpx;
-  margin: 0 auto var(--spacing-lg);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-lg);
-}
-
-.logo-icon {
-  font-size: 64rpx;
+  padding: var(--spacing-md) 0;
 }
 
 .title {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
 }
 
 .subtitle {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-tertiary);
-  margin-top: var(--spacing-sm);
+  margin-top: var(--spacing-xs);
 }
 
 /* 表单卡片 */
 .form-card {
-  margin-top: var(--spacing-lg);
+  flex: 1;
   background: var(--color-bg-primary);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-md) var(--spacing-lg);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-sm) var(--spacing-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .form-item {
-  padding: var(--spacing-lg) 0;
+  padding: var(--spacing-sm) 0;
   border-bottom: 1rpx solid var(--color-border-light);
 }
 
@@ -57,9 +45,9 @@
 }
 
 .form-label {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
   font-weight: var(--font-weight-medium);
 }
 
@@ -70,11 +58,11 @@
 
 .form-input {
   width: 100%;
-  height: 88rpx;
-  padding: 0 var(--spacing-md);
+  height: 72rpx;
+  padding: 0 var(--spacing-sm);
   background-color: var(--color-bg-tertiary);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-base);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
   color: var(--color-text-primary);
   border: 2rpx solid transparent;
   transition: all var(--transition-fast);
@@ -94,14 +82,12 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 88rpx;
-  padding: 0 var(--spacing-md);
+  height: 72rpx;
+  padding: 0 var(--spacing-sm);
   background-color: var(--color-bg-tertiary);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-base);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
   color: var(--color-text-primary);
-  border: 2rpx solid transparent;
-  transition: all var(--transition-fast);
 }
 
 .form-picker.placeholder {
@@ -110,13 +96,13 @@
 
 .arrow {
   color: var(--color-text-tertiary);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-sm);
 }
 
 /* 角色选择 */
 .role-selector {
   display: flex;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
 }
 
 .role-option {
@@ -124,13 +110,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--spacing-lg) var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-xs);
   background-color: var(--color-bg-tertiary);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   border: 2rpx solid transparent;
   transition: all var(--transition-normal);
   position: relative;
-  overflow: hidden;
 }
 
 .role-option:active {
@@ -145,14 +130,14 @@
 .role-option.active::before {
   content: '✓';
   position: absolute;
-  top: var(--spacing-xs);
-  right: var(--spacing-xs);
-  width: 36rpx;
-  height: 36rpx;
+  top: 4rpx;
+  right: 4rpx;
+  width: 28rpx;
+  height: 28rpx;
   background: var(--color-primary);
   border-radius: 50%;
   color: var(--color-text-inverse);
-  font-size: 20rpx;
+  font-size: 16rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -168,21 +153,20 @@
 }
 
 .role-icon {
-  font-size: 56rpx;
-  margin-bottom: var(--spacing-sm);
+  font-size: 44rpx;
+  margin-bottom: var(--spacing-xs);
 }
 
 .role-name {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
 
 .role-desc {
-  font-size: var(--font-size-xs);
+  font-size: 20rpx;
   color: var(--color-text-tertiary);
-  margin-top: var(--spacing-xs);
-  text-align: center;
+  margin-top: 2rpx;
 }
 
 .role-option.active .role-name {
@@ -193,54 +177,31 @@
   color: var(--color-info);
 }
 
-/* 车辆信息区域 */
-.car-section {
-  margin-top: var(--spacing-lg);
-  padding: var(--spacing-lg);
-  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
-  border-radius: var(--radius-lg);
-  border: 1rpx solid rgba(59, 130, 246, 0.2);
-}
-
-.car-section-title {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  font-size: var(--font-size-sm);
-  color: var(--color-info);
-  font-weight: var(--font-weight-semibold);
-  margin-bottom: var(--spacing-md);
-}
-
 /* 提示 */
 .tips {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-lg);
-  font-size: var(--font-size-sm);
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-tertiary);
 }
 
 .tips-icon {
   margin-right: var(--spacing-xs);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
 }
 
 /* 提交按钮 */
-.submit-section {
-  margin-top: var(--spacing-xl);
-}
-
 .btn-submit {
   width: 100%;
-  height: 96rpx;
-  line-height: 96rpx;
+  height: 88rpx;
+  line-height: 88rpx;
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
   color: var(--color-text-inverse);
   border: none;
   border-radius: var(--radius-lg);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
   box-shadow: var(--shadow-md);
   transition: all var(--transition-fast);
@@ -255,19 +216,4 @@
   background: var(--color-bg-tertiary);
   color: var(--color-text-tertiary);
   box-shadow: none;
-}
-
-/* 协议 */
-.agreement {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: var(--spacing-lg);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
-}
-
-.agreement-link {
-  color: var(--color-primary);
-  margin-left: var(--spacing-xs);
 }
