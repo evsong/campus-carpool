@@ -2,34 +2,60 @@
 <view class="container">
   <!-- 天气栏 -->
   <view class="weather-bar {{isBadWeather ? 'bad-weather' : ''}}">
-    <view class="weather-left">
-      <text class="weather-icon">{{weatherIcon}}</text>
-      <text class="weather-temp">{{weather.temperature}}°C</text>
-      <text class="weather-type">{{weather.type}}</text>
+    <view class="weather-main">
+      <view class="weather-icon-large">{{weatherIcon}}</view>
+      <view class="weather-info">
+        <view class="weather-temp-row">
+          <text class="weather-temp">{{weather.temperature}}</text>
+          <text class="weather-unit">°C</text>
+        </view>
+        <text class="weather-type">{{weather.type}}</text>
+      </view>
     </view>
-    <view class="weather-right" wx:if="{{isBadWeather}}">
-      <text class="weather-tip">积分翻倍中</text>
+    <view class="weather-extra">
+      <view class="weather-detail" wx:if="{{isBadWeather}}">
+        <text class="weather-badge">⚡ 积分翻倍</text>
+      </view>
+      <view class="weather-detail" wx:else>
+        <text class="weather-tip">适合出行</text>
+      </view>
     </view>
   </view>
 
   <!-- 主操作区 -->
   <view class="action-section">
     <view class="main-action card" bindtap="goToRequest" wx:if="{{!isDriver}}">
-      <view class="action-icon">🚗</view>
-      <view class="action-title">我要搭车</view>
-      <view class="action-desc">发起用车请求，等待车主接单</view>
+      <view class="action-bg-decoration"></view>
+      <view class="action-content">
+        <view class="action-icon-wrapper">
+          <text class="action-icon">🚗</text>
+        </view>
+        <view class="action-text">
+          <view class="action-title">我要搭车</view>
+          <view class="action-desc">发起用车请求，等待车主接单</view>
+        </view>
+      </view>
+      <view class="action-arrow">→</view>
     </view>
 
-    <view class="main-action card driver-action" wx:if="{{isDriver}}">
-      <view class="action-icon">🚙</view>
-      <view class="action-title">我来接人</view>
-      <view class="action-desc">查看下方请求，选择接单</view>
+    <view class="main-action card driver-action" bindtap="goToRequest" wx:if="{{isDriver}}">
+      <view class="action-bg-decoration"></view>
+      <view class="action-content">
+        <view class="action-icon-wrapper driver">
+          <text class="action-icon">🚙</text>
+        </view>
+        <view class="action-text">
+          <view class="action-title">我来接人</view>
+          <view class="action-desc">查看下方请求，选择接单</view>
+        </view>
+      </view>
+      <view class="action-arrow">→</view>
     </view>
 
     <!-- 乘客也能看到的快捷入口 -->
     <view class="quick-actions" wx:if="{{!isDriver}}">
       <view class="quick-btn" bindtap="switchToDriver">
-        <text>🔄</text>
+        <text class="quick-icon">🔄</text>
         <text>切换为车主</text>
       </view>
     </view>
