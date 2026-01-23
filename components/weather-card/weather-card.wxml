@@ -1,0 +1,38 @@
+<!-- components/weather-card/weather-card.wxml -->
+<view class="weather-card {{isBadWeather ? 'bad-weather' : 'good-weather'}}">
+  <!-- 背景装饰层 -->
+  <view class="bg-decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+    <view class="circle circle-3"></view>
+    <view class="gradient-overlay"></view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="weather-content">
+    <!-- 左侧：天气图标和温度 -->
+    <view class="weather-main">
+      <view class="weather-icon-wrapper">
+        <text class="weather-icon">{{weatherIcon}}</text>
+        <view class="icon-glow"></view>
+      </view>
+
+      <view class="temperature-group">
+        <text class="temperature">{{temperature}}</text>
+        <text class="temperature-unit">°C</text>
+      </view>
+      <text class="weather-type">{{weatherType}}</text>
+    </view>
+
+    <!-- 右侧：状态信息 -->
+    <view class="weather-status">
+      <view class="status-badge {{isBadWeather ? 'badge-warning' : 'badge-normal'}}">
+        <text class="badge-icon">{{isBadWeather ? '⚡' : '✓'}}</text>
+        <text class="badge-text">{{isBadWeather ? '积分翻倍' : '适合出行'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部装饰线 -->
+  <view class="bottom-accent"></view>
+</view>

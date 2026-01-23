@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "weather-card": "/components/weather-card/weather-card"
+  },
   "enablePullDownRefresh": true
 }

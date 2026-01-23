@@ -1,26 +1,12 @@
 <!--pages/index/index.wxml-->
 <view class="container">
-  <!-- 天气栏 -->
-  <view class="weather-bar {{isBadWeather ? 'bad-weather' : ''}}">
-    <view class="weather-main">
-      <view class="weather-icon-large">{{weatherIcon}}</view>
-      <view class="weather-info">
-        <view class="weather-temp-row">
-          <text class="weather-temp">{{weather.temperature}}</text>
-          <text class="weather-unit">°C</text>
-        </view>
-        <text class="weather-type">{{weather.type}}</text>
-      </view>
-    </view>
-    <view class="weather-extra">
-      <view class="weather-detail" wx:if="{{isBadWeather}}">
-        <text class="weather-badge">⚡ 积分翻倍</text>
-      </view>
-      <view class="weather-detail" wx:else>
-        <text class="weather-tip">适合出行</text>
-      </view>
-    </view>
-  </view>
+  <!-- 天气卡片组件 -->
+  <weather-card
+    temperature="{{weather.temperature}}"
+    weatherType="{{weather.type}}"
+    weatherIcon="{{weatherIcon}}"
+    isBadWeather="{{isBadWeather}}"
+  />
 
   <!-- 主操作区 -->
   <view class="action-section">
