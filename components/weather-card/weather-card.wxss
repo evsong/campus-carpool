@@ -4,7 +4,7 @@
 .weather-card {
   position: relative;
   min-height: 240rpx;
-  margin: 0 var(--spacing-md) var(--spacing-xl);
+  margin: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: 0 8rpx 32rpx rgba(46, 139, 87, 0.15);
