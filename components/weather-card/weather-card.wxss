@@ -7,8 +7,7 @@
   margin: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 8rpx 32rpx rgba(46, 139, 87, 0.15);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4rpx 16rpx rgba(30, 58, 123, 0.12);
 }
 
 /* 背景装饰层 */
@@ -22,7 +21,7 @@
 }
 
 .good-weather .bg-decoration {
-  background: linear-gradient(135deg, #2E8B57 0%, #3CB371 50%, #66CDAA 100%);
+  background: linear-gradient(135deg, #1E3A7B 0%, #2B5EA7 50%, #4A8FD4 100%);
 }
 
 .bad-weather .bg-decoration {
@@ -38,67 +37,17 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.05) 100%);
 }
 
-/* 装饰圆圈 */
-.circle {
+/* Logo 水印 */
+.weather-logo-watermark {
   position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  animation: float 6s ease-in-out infinite;
-}
-
-.circle-1 {
-  width: 280rpx;
-  height: 280rpx;
-  top: -100rpx;
-  right: -80rpx;
-}
-
-.circle-2 {
-  width: 180rpx;
-  height: 180rpx;
-  bottom: -60rpx;
-  left: -40rpx;
-  animation-delay: 2s;
-}
-
-.circle-3 {
-  width: 120rpx;
-  height: 120rpx;
-  top: 50%;
-  right: 20rpx;
-  animation-delay: 4s;
-  opacity: 0.6;
-}
-
-/* 波浪装饰 */
-.wave {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200%;
-  height: 80rpx;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 50%;
-  animation: wave 8s ease-in-out infinite;
-}
-
-.wave-1 {
-  animation-delay: 0s;
-}
-
-.wave-2 {
-  animation-delay: 2s;
-  opacity: 0.5;
-}
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-10rpx, -15rpx) scale(1.05); }
-}
-
-@keyframes wave {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-25%) translateY(-10rpx); }
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 360rpx;
+  height: 360rpx;
+  opacity: 0.06;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* 主内容区 */
@@ -133,31 +82,9 @@
   font-size: 64rpx;
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 4rpx 12rpx rgba(0, 0, 0, 0.15));
-  animation: iconPulse 3s ease-in-out infinite;
 }
 
-@keyframes iconPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-}
-
-.icon-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100rpx;
-  height: 100rpx;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
-  border-radius: 50%;
-  animation: glow 2s ease-in-out infinite;
-}
-
-@keyframes glow {
-  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.2); }
-}
+/* icon glow removed */
 
 /* 温度区域 */
 .temperature-section {
@@ -223,14 +150,7 @@
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-full);
   backdrop-filter: blur(16rpx);
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
-  animation: badgeBounce 2s ease-in-out infinite;
   flex-shrink: 0;
-}
-
-@keyframes badgeBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4rpx); }
 }
 
 .badge-normal {
@@ -299,18 +219,4 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* 底部装饰线 */
-.bottom-accent {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 4rpx;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
+/* bottom accent and shimmer removed */

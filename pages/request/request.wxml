@@ -1,9 +1,5 @@
 <!--pages/request/request.wxml-->
 <view class="container">
-  <view class="header">
-    <text class="title">发起搭车请求</text>
-  </view>
-
   <!-- 地图显示 -->
   <view class="map-section">
     <map
@@ -17,6 +13,16 @@
     ></map>
   </view>
 
+  <!-- 常用路线 -->
+  <view class="recent-routes" wx:if="{{recentRoutes.length > 0}}">
+    <text class="recent-routes-title">常用路线</text>
+    <scroll-view class="recent-routes-scroll" scroll-x>
+      <view class="recent-route-tag" wx:for="{{recentRoutes}}" wx:key="startId" bindtap="selectRecentRoute" data-route="{{item}}">
+        {{item.startName}} → {{item.endName}}
+      </view>
+    </scroll-view>
+  </view>
+
   <!-- 表单 -->
   <view class="form-section card">
     <!-- 起点 -->
@@ -26,11 +32,18 @@
         <text class="form-label">起点</text>
       </view>
       <view class="form-right">
-        <text class="form-value {{startLocation ? '' : 'placeholder'}}">
-          {{startLocation ? startLocation.name : '选择上车地点'}}
-        </text>
+        <text class="form-value {{startLocation ? '' : 'placeholder'}}">{{startLocation ? startLocation.name : '选择上车地点'}}</text>
         <text class="arrow">›</text>
       </view>
+    </view>
+    <view class="quick-locations">
+      <view
+        class="quick-chip {{startLocation && startLocation.id === item.id ? 'active' : ''}}"
+        wx:for="{{quickLocations}}"
+        wx:key="id"
+        catchtap="quickSelectStart"
+        data-location="{{item}}"
+      >{{item.short}}</view>
     </view>
 
     <!-- 终点 -->
@@ -40,15 +53,22 @@
         <text class="form-label">终点</text>
       </view>
       <view class="form-right">
-        <text class="form-value {{endLocation ? '' : 'placeholder'}}">
-          {{endLocation ? endLocation.name : '选择目的地'}}
-        </text>
+        <text class="form-value {{endLocation ? '' : 'placeholder'}}">{{endLocation ? endLocation.name : '选择目的地'}}</text>
         <text class="arrow">›</text>
       </view>
     </view>
+    <view class="quick-locations">
+      <view
+        class="quick-chip {{endLocation && endLocation.id === item.id ? 'active' : ''}}"
+        wx:for="{{quickLocations}}"
+        wx:key="id"
+        catchtap="quickSelectEnd"
+        data-location="{{item}}"
+      >{{item.short}}</view>
+    </view>
 
     <!-- 时间选择 -->
-    <view class="form-item">
+    <view class="form-item time-form-item">
       <view class="form-left">
         <text class="time-icon">🕐</text>
         <text class="form-label">出发时间</text>
@@ -64,17 +84,17 @@
     </view>
 
     <!-- 预约时间选择 -->
-    <view class="form-item schedule-picker" wx:if="{{!isImmediate}}">
-      <picker mode="date" value="{{scheduleDate}}" start="{{today}}" bindchange="onDateChange">
-        <view class="picker-item">
-          <text class="picker-label">日期</text>
-          <text class="picker-value">{{scheduleDate}}</text>
+    <view class="schedule-row" wx:if="{{!isImmediate}}">
+      <picker mode="date" value="{{scheduleDate}}" start="{{today}}" bindchange="onDateChange" class="schedule-picker-wrap">
+        <view class="schedule-chip">
+          <text class="schedule-chip-icon">📅</text>
+          <text class="schedule-chip-text">{{scheduleDate}}</text>
         </view>
       </picker>
-      <picker mode="time" value="{{scheduleTime}}" bindchange="onTimeChange">
-        <view class="picker-item">
-          <text class="picker-label">时间</text>
-          <text class="picker-value">{{scheduleTime}}</text>
+      <picker mode="time" value="{{scheduleTime}}" bindchange="onTimeChange" class="schedule-picker-wrap">
+        <view class="schedule-chip">
+          <text class="schedule-chip-icon">⏰</text>
+          <text class="schedule-chip-text">{{scheduleTime}}</text>
         </view>
       </picker>
     </view>

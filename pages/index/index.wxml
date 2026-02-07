@@ -1,5 +1,8 @@
 <!--pages/index/index.wxml-->
 <view class="container">
+  <!-- 背景 Logo 水印 -->
+  <image class="bg-logo-watermark" src="/images/bupt.png" mode="aspectFit" />
+
   <!-- 天气卡片组件 -->
   <weather-card
     temperature="{{weather.temperature}}"
@@ -14,7 +17,6 @@
   <!-- 主操作区 -->
   <view class="action-section">
     <view class="main-action card" bindtap="goToRequest" wx:if="{{!isDriver}}">
-      <view class="action-bg-decoration"></view>
       <view class="action-content">
         <view class="action-icon-wrapper">
           <text class="action-icon">🚗</text>
@@ -27,15 +29,14 @@
       <view class="action-arrow">→</view>
     </view>
 
-    <view class="main-action card driver-action" bindtap="goToRequest" wx:if="{{isDriver}}">
-      <view class="action-bg-decoration"></view>
+    <view class="main-action card driver-action" bindtap="goToPublishTrip" wx:if="{{isDriver}}">
       <view class="action-content">
         <view class="action-icon-wrapper driver">
           <text class="action-icon">🚙</text>
         </view>
         <view class="action-text">
-          <view class="action-title">我来接人</view>
-          <view class="action-desc">查看下方请求，选择接单</view>
+          <view class="action-title">发布行程</view>
+          <view class="action-desc">发布您的出行计划，顺路带人</view>
         </view>
       </view>
       <view class="action-arrow">→</view>
@@ -47,6 +48,81 @@
         <text class="quick-icon">🔄</text>
         <text>切换为车主</text>
       </view>
+    </view>
+
+    <!-- 车主也能看到的快捷入口 -->
+    <view class="quick-actions" wx:if="{{isDriver}}">
+      <view class="quick-btn" bindtap="switchToPassenger">
+        <text class="quick-icon">🔄</text>
+        <text>切换为乘客</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的进行中订单 -->
+  <view class="section" wx:if="{{myActiveOrders.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">我的行程</text>
+      <text class="section-count">{{myActiveOrders.length}}个</text>
+    </view>
+
+    <view class="active-order-list">
+      <view class="active-order-item card" wx:for="{{myActiveOrders}}" wx:key="_id" bindtap="goToOrder" data-id="{{item._id}}">
+        <view class="active-order-left">
+          <view class="active-order-route">{{item.startName}} → {{item.endName}}</view>
+          <view class="active-order-time">{{item.departureTimeText}}</view>
+        </view>
+        <view class="active-order-right">
+          <view class="active-order-status status-{{item.status}}">{{item.statusLabel}}</view>
+          <text class="active-order-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可搭乘行程（乘客视角） -->
+  <view class="section" wx:if="{{!isDriver}}">
+    <view class="section-header">
+      <text class="section-title">可搭乘行程</text>
+      <text class="section-count" wx:if="{{availableTrips.length > 0}}">{{availableTrips.length}}个</text>
+    </view>
+
+    <view class="order-list" wx:if="{{availableTrips.length > 0}}">
+      <view class="order-item card trip-item" wx:for="{{availableTrips}}" wx:key="_id">
+        <view class="order-header">
+          <view class="order-user">
+            <text class="user-name">{{item.driverName}}</text>
+            <text class="user-dept">{{item.driverDepartment}}</text>
+          </view>
+          <view class="order-time">{{item.departureTimeText}}</view>
+        </view>
+        <view class="order-route">
+          <view class="route-point">
+            <text class="route-dot start"></text>
+            <text class="route-name">{{item.startLocation.name}}</text>
+          </view>
+          <view class="route-line"></view>
+          <view class="route-point">
+            <text class="route-dot end"></text>
+            <text class="route-name">{{item.endLocation.name}}</text>
+          </view>
+        </view>
+        <view class="trip-meta">
+          <view class="trip-car" wx:if="{{item.driverCarNumber}}">{{item.driverCarNumber}}</view>
+          <view class="trip-seats">余座 {{item.availableSeats - (item.passengers.length || 0)}} 人</view>
+        </view>
+        <view class="order-footer" wx:if="{{item.remark}}">
+          <text class="order-remark">备注: {{item.remark}}</text>
+        </view>
+        <button class="btn-join" catchtap="joinTrip" data-id="{{item._id}}">
+          申请搭乘
+        </button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">🚙</text>
+      <text class="empty-text">暂无可搭乘行程，车主发布后将显示在这里</text>
     </view>
   </view>
 
@@ -88,7 +164,8 @@
 
     <view class="empty-state" wx:else>
       <text class="empty-icon">📭</text>
-      <text class="empty-text">暂无待接单请求</text>
+      <text class="empty-text" wx:if="{{isDriver}}">暂无待接单请求</text>
+      <text class="empty-text" wx:else>暂无待接单请求，切换车主模式可接单</text>
     </view>
   </view>
 
@@ -105,6 +182,7 @@
           <text class="rank-name">{{item.name}}</text>
           <text class="rank-dept">{{item.department}}</text>
         </view>
+        <view class="rank-rating" wx:if="{{item.avgRating}}">{{item.avgRating}}★</view>
         <view class="rank-points">{{item.monthPoints}}分</view>
       </view>
     </view>

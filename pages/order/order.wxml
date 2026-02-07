@@ -4,7 +4,8 @@
   <view class="status-bar {{statusClass}}">
     <text class="status-icon">{{statusIcon}}</text>
     <text class="status-text">{{statusText}}</text>
-    <text class="status-sub" wx:if="{{order.status === 'pending'}}">已通知{{driverCount}}位车主</text>
+    <text class="status-sub" wx:if="{{order.status === 'pending' && !isDriverTrip}}">已通知{{driverCount}}位车主</text>
+    <text class="status-sub" wx:if="{{order.status === 'pending' && isDriverTrip}}">行程已发布，等待乘客申请</text>
   </view>
 
   <!-- 地图 -->
@@ -56,24 +57,46 @@
       <view class="info-title">备注</view>
       <view class="info-value">{{order.remark}}</view>
     </view>
+
+    <view class="info-section" wx:if="{{isDriverTrip && order.availableSeats}}">
+      <view class="info-title">可搭载人数</view>
+      <view class="info-value">{{order.availableSeats}} 人</view>
+    </view>
   </view>
 
-  <!-- 乘客信息 (车主视角) -->
-  <view class="person-card card" wx:if="{{isDriver && order.passengerName}}">
+  <!-- 乘客信息 (车主视角) - 多人搭乘 -->
+  <view class="person-card card" wx:if="{{isDriver && order.passengers && order.passengers.length > 0}}">
+    <view class="person-header">
+      <text class="person-role">乘客信息 ({{order.passengers.length}}/{{order.availableSeats || 1}})</text>
+    </view>
+    <view class="passenger-list">
+      <view class="person-info" wx:for="{{order.passengers}}" wx:key="userId">
+        <view class="person-avatar">{{item.name[0]}}</view>
+        <view class="person-detail">
+          <text class="person-name">{{item.name}}</text>
+          <text class="person-dept">{{item.department}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 乘客信息 (车主视角) - 兼容旧数据 -->
+  <view class="person-card card" wx:elif="{{isDriver && order.passengerName}}">
     <view class="person-header">
       <text class="person-role">乘客信息</text>
     </view>
     <view class="person-info">
-      <view class="person-avatar">{{order.passengerName[0]}}</view>
+      <image wx:if="{{order.passengerAvatarUrl}}" class="person-avatar-img" src="{{order.passengerAvatarUrl}}" mode="aspectFill" />
+      <view wx:else class="person-avatar">{{order.passengerName[0]}}</view>
       <view class="person-detail">
         <text class="person-name">{{order.passengerName}}</text>
         <text class="person-dept">{{order.passengerDepartment}}</text>
+        <text class="person-phone" wx:if="{{order.passengerPhone}}">{{order.passengerPhone}}</text>
       </view>
-      <view class="person-actions">
-        <button class="btn-call" open-type="makePhoneCall" bindtap="callPassenger">
-          <text>📞 联系</text>
-        </button>
-      </view>
+    </view>
+    <view class="person-contact" wx:if="{{order.passengerPhone}}" bindtap="callPassenger">
+      <text class="contact-icon">📞</text>
+      <text class="contact-text">拨打电话</text>
     </view>
   </view>
 
@@ -83,16 +106,17 @@
       <text class="person-role">车主信息</text>
     </view>
     <view class="person-info">
-      <view class="person-avatar driver">{{order.driverName[0]}}</view>
+      <image wx:if="{{order.driverAvatarUrl}}" class="person-avatar-img driver" src="{{order.driverAvatarUrl}}" mode="aspectFill" />
+      <view wx:else class="person-avatar driver">{{order.driverName[0]}}</view>
       <view class="person-detail">
         <text class="person-name">{{order.driverName}}</text>
         <text class="person-car" wx:if="{{order.driverCarNumber}}">车牌: {{order.driverCarNumber}}</text>
+        <text class="person-phone" wx:if="{{order.driverPhone}}">{{order.driverPhone}}</text>
       </view>
-      <view class="person-actions">
-        <button class="btn-call" bindtap="callDriver">
-          <text>📞 联系</text>
-        </button>
-      </view>
+    </view>
+    <view class="person-contact" wx:if="{{order.driverPhone}}" bindtap="callDriver">
+      <text class="contact-icon">📞</text>
+      <text class="contact-text">拨打电话</text>
     </view>
   </view>
 
@@ -108,35 +132,66 @@
 
   <!-- 操作按钮 -->
   <view class="action-section">
-    <!-- 等待中 - 乘客可取消 -->
-    <button class="btn-action btn-cancel" wx:if="{{!isDriver && order.status === 'pending'}}" bindtap="cancelOrder">
+    <!-- 乘客请求：等待中 - 乘客可取消 -->
+    <button class="btn-action btn-cancel" wx:if="{{!isDriverTrip && !isDriver && order.status === 'pending'}}" bindtap="cancelOrder">
       取消请求
     </button>
 
-    <!-- 等待中 - 车主可接单 -->
-    <button class="btn-action btn-primary" wx:if="{{isDriver && order.status === 'pending'}}" bindtap="acceptOrder">
+    <!-- 乘客请求：等待中 - 车主可接单 -->
+    <button class="btn-action btn-primary" wx:if="{{!isDriverTrip && isDriver && order.status === 'pending'}}" bindtap="acceptOrder">
       接单
     </button>
 
-    <!-- 已接单 - 车主可标记到达 -->
-    <button class="btn-action btn-primary" wx:if="{{isDriver && order.status === 'accepted'}}" bindtap="markArrived">
+    <!-- 乘客请求：已接单 - 车主可标记到达 -->
+    <button class="btn-action btn-primary" wx:if="{{!isDriverTrip && isDriver && order.status === 'accepted'}}" bindtap="markArrived">
       我已到达上车点
     </button>
 
-    <!-- 进行中 - 车主可完成 -->
+    <!-- 车主行程：等待中 - 乘客可申请搭乘 -->
+    <button class="btn-action btn-primary" wx:if="{{isDriverTrip && !isDriver && order.status === 'pending'}}" bindtap="joinTrip">
+      申请搭乘
+    </button>
+
+    <!-- 车主行程：等待中 - 车主可取消行程 -->
+    <button class="btn-action btn-cancel" wx:if="{{isDriverTrip && isDriver && order.status === 'pending'}}" bindtap="cancelTrip">
+      取消行程
+    </button>
+    <button class="btn-action btn-secondary" wx:if="{{order.status === 'pending'}}" bindtap="goBackHome">
+      返回首页
+    </button>
+
+    <!-- 车主行程：已接受 - 车主可开始行程 -->
+    <button class="btn-action btn-primary" wx:if="{{isDriverTrip && isDriver && order.status === 'accepted'}}" bindtap="markArrived">
+      开始行程
+    </button>
+
+    <!-- 进行中 - 车主可完成（两种类型通用） -->
     <button class="btn-action btn-primary" wx:if="{{isDriver && order.status === 'ongoing'}}" bindtap="completeOrder">
       已送达
     </button>
 
-    <!-- 已完成 - 乘客可感谢 -->
-    <view class="thank-section" wx:if="{{!isDriver && order.status === 'completed' && !hasThanked}}">
-      <button class="btn-action btn-thank" bindtap="thankDriver">
-        👍 感谢车主
-      </button>
+    <!-- 已完成 - 乘客评价区域 -->
+    <view wx:if="{{!isDriver && order.status === 'completed' && !hasRated}}">
+      <view class="rating-section">
+        <text class="rating-title">为车主评分</text>
+        <view class="rating-stars">
+          <text class="star {{rating >= 1 ? 'active' : ''}}" bindtap="onRatingChange" data-star="1">{{rating >= 1 ? '★' : '☆'}}</text>
+          <text class="star {{rating >= 2 ? 'active' : ''}}" bindtap="onRatingChange" data-star="2">{{rating >= 2 ? '★' : '☆'}}</text>
+          <text class="star {{rating >= 3 ? 'active' : ''}}" bindtap="onRatingChange" data-star="3">{{rating >= 3 ? '★' : '☆'}}</text>
+          <text class="star {{rating >= 4 ? 'active' : ''}}" bindtap="onRatingChange" data-star="4">{{rating >= 4 ? '★' : '☆'}}</text>
+          <text class="star {{rating >= 5 ? 'active' : ''}}" bindtap="onRatingChange" data-star="5">{{rating >= 5 ? '★' : '☆'}}</text>
+        </view>
+        <button class="btn-action btn-primary" wx:if="{{rating > 0}}" bindtap="submitRating">提交评价</button>
+      </view>
     </view>
 
-    <view class="thanked-tip" wx:if="{{!isDriver && order.status === 'completed' && hasThanked}}">
-      已感谢车主 ❤️
+    <view class="rated-tip" wx:if="{{!isDriver && order.status === 'completed' && hasRated}}">
+      已评价 {{rating}} 星
     </view>
+
+    <!-- 分享按钮 -->
+    <button class="btn-action btn-share" open-type="share">
+      分享行程
+    </button>
   </view>
 </view>

@@ -3,6 +3,7 @@ const app = getApp();
 
 Page({
   data: {
+    avatarUrl: '',
     name: '',
     phone: '',
     department: '',
@@ -52,6 +53,11 @@ Page({
     });
   },
 
+  onChooseAvatar: function (e) {
+    const { avatarUrl } = e.detail;
+    this.setData({ avatarUrl });
+  },
+
   validateForm: function () {
     const { name, phone, department, role, carNumber } = this.data;
 
@@ -78,7 +84,7 @@ Page({
 
     this.setData({ submitting: true });
 
-    const { name, phone, department, role, carNumber, seats } = this.data;
+    const { name, phone, department, role, carNumber, seats, avatarUrl } = this.data;
 
     const userData = {
       _id: 'mock_user_' + Date.now(),
@@ -86,6 +92,7 @@ Page({
       phone,
       department: department.trim(),
       role,
+      avatarUrl: avatarUrl || '',
       points: 100,
       monthPoints: 50,
       createTime: new Date(),

@@ -6,6 +6,20 @@
   </view>
 
   <view class="form-card card">
+    <!-- 头像选择 -->
+    <view class="form-item avatar-section">
+      <view class="form-label">头像</view>
+      <view class="avatar-picker">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{avatarUrl}}" class="avatar-preview" src="{{avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar-placeholder">
+            <text class="avatar-placeholder-icon">+</text>
+            <text class="avatar-placeholder-text">选择头像</text>
+          </view>
+        </button>
+      </view>
+    </view>
+
     <!-- 姓名 -->
     <view class="form-item">
       <view class="form-label">姓名 <text class="required">*</text></view>

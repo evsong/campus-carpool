@@ -1,6 +1,7 @@
 // pages/order/order.js
 const app = getApp();
 const util = require('../../utils/util.js');
+const messageUtil = require('../../utils/message.js');
 
 Page({
   data: {
@@ -8,13 +9,16 @@ Page({
     order: {},
     isDriver: false,
     isMyOrder: false,
+    isDriverTrip: false,
     statusText: '',
     statusIcon: '',
     statusClass: '',
     departureTimeText: '',
     driverCount: 0,
     hasThanked: false,
-    mapCenter: { latitude: 23.0, longitude: 113.0 },
+    rating: 0,
+    hasRated: false,
+    mapCenter: { latitude: 39.9648, longitude: 116.3595 },
     markers: [],
     polyline: [],
     eta: ''
@@ -33,50 +37,58 @@ Page({
   onShow: function () {
     if (this.data.orderId) {
       this.loadOrder();
+      this.startPolling();
     }
   },
 
-  loadOrder: function () {
-    const db = wx.cloud.database();
-    db.collection('orders').doc(this.data.orderId).get().then(res => {
-      const order = res.data;
-      const userInfo = app.globalData.userInfo;
-
-      // 判断是否是自己的订单
-      const isMyOrder = order._openid === userInfo._openid ||
-        order.driverId === userInfo._id;
-
-      // 格式化出发时间
-      let departureTimeText = '';
-      if (order.departureTime) {
-        departureTimeText = util.formatDateTime(new Date(order.departureTime));
-      }
-
-      // 状态显示
-      const statusInfo = this.getStatusInfo(order.status);
-
-      this.setData({
-        order,
-        isMyOrder,
-        departureTimeText,
-        ...statusInfo
-      });
-
-      // 如果是进行中，更新地图
-      if (order.status === 'accepted' || order.status === 'ongoing') {
-        this.updateMap();
-        this.startLocationWatch();
-      }
-    }).catch(err => {
-      console.error('获取订单失败', err);
-      wx.showToast({ title: '订单不存在', icon: 'none' });
-    });
+  onHide: function () {
+    this.stopPolling();
   },
 
-  getStatusInfo: function (status) {
+  loadOrder: function () {
+    const orders = wx.getStorageSync('orders') || [];
+    const order = orders.find(o => o._id === this.data.orderId);
+
+    if (!order) {
+      wx.showToast({ title: '订单不存在', icon: 'none' });
+      return;
+    }
+
+    const userInfo = app.globalData.userInfo;
+    const isMyOrder = order.passengerId === userInfo._id ||
+      order.driverId === userInfo._id;
+    const isDriverTrip = order.type === 'driver_trip';
+
+    let departureTimeText = '';
+    if (order.departureTime) {
+      departureTimeText = util.formatDateTime(new Date(order.departureTime));
+    }
+
+    const statusInfo = this.getStatusInfo(order.status, isDriverTrip);
+
+    this.setData({
+      order,
+      isMyOrder,
+      isDriverTrip,
+      departureTimeText,
+      rating: order.rating || 0,
+      hasRated: (order.rating || 0) > 0,
+      ...statusInfo
+    });
+
+    if (order.status === 'accepted' || order.status === 'ongoing') {
+      this.updateMap();
+    }
+  },
+
+  getStatusInfo: function (status, isDriverTrip) {
     const statusMap = {
-      'pending': { text: '等待接单', icon: '⏳', class: 'pending' },
-      'accepted': { text: '车主已接单', icon: '🚗', class: 'accepted' },
+      'pending': isDriverTrip
+        ? { text: '等待乘客搭乘', icon: '⏳', class: 'pending' }
+        : { text: '等待接单', icon: '⏳', class: 'pending' },
+      'accepted': isDriverTrip
+        ? { text: '乘客已加入', icon: '🚗', class: 'accepted' }
+        : { text: '车主已接单', icon: '🚗', class: 'accepted' },
       'ongoing': { text: '行程进行中', icon: '🚙', class: 'ongoing' },
       'completed': { text: '行程已完成', icon: '✅', class: 'completed' },
       'cancelled': { text: '已取消', icon: '❌', class: 'cancelled' },
@@ -91,12 +103,9 @@ Page({
   },
 
   getDriverCount: function () {
-    const db = wx.cloud.database();
-    db.collection('users').where({
-      role: 'driver'
-    }).count().then(res => {
-      this.setData({ driverCount: res.total });
-    });
+    const users = wx.getStorageSync('userInfo');
+    // 模拟车主数量
+    this.setData({ driverCount: users && users.role === 'driver' ? 1 : 3 });
   },
 
   updateMap: function () {
@@ -168,20 +177,17 @@ Page({
   },
 
   updateMyLocation: function (latitude, longitude) {
-    const db = wx.cloud.database();
-    const order = this.data.order;
     const isDriver = this.data.isDriver;
+    const orders = wx.getStorageSync('orders') || [];
+    const idx = orders.findIndex(o => o._id === this.data.orderId);
+    if (idx < 0) return;
 
-    const updateData = {};
     if (isDriver) {
-      updateData.driverLocation = { latitude, longitude };
+      orders[idx].driverLocation = { latitude, longitude };
     } else {
-      updateData.passengerLocation = { latitude, longitude };
+      orders[idx].passengerLocation = { latitude, longitude };
     }
-
-    db.collection('orders').doc(this.data.orderId).update({
-      data: updateData
-    });
+    wx.setStorageSync('orders', orders);
   },
 
   acceptOrder: function () {
@@ -192,41 +198,43 @@ Page({
         if (res.confirm) {
           wx.showLoading({ title: '接单中...' });
 
-          wx.cloud.callFunction({
-            name: 'acceptOrder',
-            data: { orderId: this.data.orderId },
-            success: res => {
-              wx.hideLoading();
-              if (res.result.success) {
-                wx.showToast({ title: '接单成功', icon: 'success' });
-                this.loadOrder();
-              } else {
-                wx.showToast({
-                  title: res.result.message || '接单失败',
-                  icon: 'none'
-                });
-              }
-            },
-            fail: () => {
-              wx.hideLoading();
-              wx.showToast({ title: '接单失败', icon: 'none' });
-            }
-          });
+          const userInfo = app.globalData.userInfo;
+          const orders = wx.getStorageSync('orders') || [];
+          const idx = orders.findIndex(o => o._id === this.data.orderId);
+
+          if (idx >= 0) {
+            orders[idx].status = 'accepted';
+            orders[idx].acceptTime = new Date().toISOString();
+            orders[idx].driverId = userInfo._id;
+            orders[idx].driverName = userInfo.name;
+            orders[idx].driverPhone = userInfo.phone;
+            orders[idx].driverCarNumber = userInfo.carNumber || '';
+            orders[idx].driverAvatarUrl = userInfo.avatarUrl || '';
+            wx.setStorageSync('orders', orders);
+            messageUtil.addMessage('order_accepted', '订单已接单', '车主 ' + userInfo.name + ' 已接您的订单', this.data.orderId, orders[idx].passengerId);
+          }
+
+          wx.hideLoading();
+          wx.showToast({ title: '接单成功', icon: 'success' });
+          this.loadOrder();
         }
       }
     });
   },
 
   markArrived: function () {
-    const db = wx.cloud.database();
-    db.collection('orders').doc(this.data.orderId).update({
-      data: {
-        status: 'ongoing'
-      }
-    }).then(() => {
-      wx.showToast({ title: '已通知乘客', icon: 'success' });
-      this.loadOrder();
-    });
+    const orders = wx.getStorageSync('orders') || [];
+    const idx = orders.findIndex(o => o._id === this.data.orderId);
+    var passengerId = '';
+    if (idx >= 0) {
+      orders[idx].status = 'ongoing';
+      orders[idx].arrivedTime = new Date().toISOString();
+      passengerId = orders[idx].passengerId || '';
+      wx.setStorageSync('orders', orders);
+    }
+    wx.showToast({ title: '已通知乘客', icon: 'success' });
+    messageUtil.addMessage('driver_arrived', '车主已到达', '车主已到达上车点', this.data.orderId, passengerId);
+    this.loadOrder();
   },
 
   completeOrder: function () {
@@ -235,25 +243,29 @@ Page({
       content: '确认已将乘客送达目的地？',
       success: res => {
         if (res.confirm) {
-          wx.showLoading({ title: '处理中...' });
-
-          wx.cloud.callFunction({
-            name: 'completeOrder',
-            data: { orderId: this.data.orderId },
-            success: res => {
-              wx.hideLoading();
-              if (res.result.success) {
-                wx.showToast({ title: '行程完成', icon: 'success' });
-                this.loadOrder();
-              } else {
-                wx.showToast({ title: '操作失败', icon: 'none' });
-              }
-            },
-            fail: () => {
-              wx.hideLoading();
-              wx.showToast({ title: '操作失败', icon: 'none' });
-            }
-          });
+          const orders = wx.getStorageSync('orders') || [];
+          const idx = orders.findIndex(o => o._id === this.data.orderId);
+          var pointsEarned = 0;
+          var passengerId = '';
+          var driverId = '';
+          if (idx >= 0) {
+            orders[idx].status = 'completed';
+            orders[idx].completeTime = new Date().toISOString();
+            var isBad = orders[idx].weather && orders[idx].weather.isBadWeather;
+            pointsEarned = util.calculatePoints(isBad);
+            orders[idx].pointsEarned = pointsEarned;
+            passengerId = orders[idx].passengerId || '';
+            driverId = orders[idx].driverId || '';
+            wx.setStorageSync('orders', orders);
+          }
+          wx.showToast({ title: '行程完成', icon: 'success' });
+          if (passengerId) {
+            messageUtil.addMessage('order_completed', '行程完成', '行程已完成，获得' + pointsEarned + '积分', this.data.orderId, passengerId);
+          }
+          if (driverId) {
+            messageUtil.addMessage('order_completed', '行程完成', '行程已完成，获得' + pointsEarned + '积分', this.data.orderId, driverId);
+          }
+          this.loadOrder();
         }
       }
     });
@@ -265,17 +277,111 @@ Page({
       content: '确定要取消这个搭车请求吗？',
       success: res => {
         if (res.confirm) {
-          const db = wx.cloud.database();
-          db.collection('orders').doc(this.data.orderId).update({
-            data: {
-              status: 'cancelled'
+          const orders = wx.getStorageSync('orders') || [];
+          const idx = orders.findIndex(o => o._id === this.data.orderId);
+          var driverId = '';
+          if (idx >= 0) {
+            orders[idx].status = 'cancelled';
+            orders[idx].cancelTime = new Date().toISOString();
+            driverId = orders[idx].driverId || '';
+            wx.setStorageSync('orders', orders);
+          }
+          wx.showToast({ title: '已取消', icon: 'success' });
+          if (driverId) {
+            messageUtil.addMessage('order_cancelled', '订单已取消', '乘客取消了搭车请求', this.data.orderId, driverId);
+          }
+          setTimeout(() => { wx.navigateBack(); }, 1500);
+        }
+      }
+    });
+  },
+
+  joinTrip: function () {
+    wx.showModal({
+      title: '申请搭乘',
+      content: '确定要申请搭乘这个行程吗？',
+      success: res => {
+        if (res.confirm) {
+          wx.showLoading({ title: '申请中...' });
+
+          const userInfo = app.globalData.userInfo;
+          const orders = wx.getStorageSync('orders') || [];
+          const idx = orders.findIndex(o => o._id === this.data.orderId);
+
+          if (idx >= 0) {
+            var order = orders[idx];
+            // 多人搭乘支持
+            if (!order.passengers) {
+              order.passengers = [];
             }
-          }).then(() => {
-            wx.showToast({ title: '已取消', icon: 'success' });
-            setTimeout(() => {
-              wx.navigateBack();
-            }, 1500);
-          });
+            var alreadyJoined = order.passengers.some(function (p) { return p.userId === userInfo._id; });
+            if (alreadyJoined) {
+              wx.hideLoading();
+              wx.showToast({ title: '您已申请过', icon: 'none' });
+              return;
+            }
+            var availableSeats = order.availableSeats || 1;
+            if (order.passengers.length >= availableSeats) {
+              wx.hideLoading();
+              wx.showToast({ title: '座位已满', icon: 'none' });
+              return;
+            }
+            order.passengers.push({
+              userId: userInfo._id,
+              name: userInfo.name,
+              phone: userInfo.phone,
+              department: userInfo.department || '',
+              avatarUrl: userInfo.avatarUrl || '',
+              joinTime: new Date().toISOString()
+            });
+            // 兼容旧字段
+            if (!order.passengerId) {
+              order.passengerId = userInfo._id;
+              order.passengerName = userInfo.name;
+              order.passengerPhone = userInfo.phone;
+              order.passengerDepartment = userInfo.department || '';
+              order.passengerAvatarUrl = userInfo.avatarUrl || '';
+            }
+            if (order.passengers.length >= availableSeats) {
+              order.status = 'accepted';
+              order.acceptTime = new Date().toISOString();
+            }
+            wx.setStorageSync('orders', orders);
+            messageUtil.addMessage('order_accepted', '乘客已加入', userInfo.name + ' 申请搭乘您的行程', this.data.orderId, order.driverId);
+          }
+
+          wx.hideLoading();
+          wx.showToast({ title: '申请成功', icon: 'success' });
+          this.loadOrder();
+        }
+      }
+    });
+  },
+
+  cancelTrip: function () {
+    wx.showModal({
+      title: '取消行程',
+      content: '确定要取消这个行程吗？',
+      success: res => {
+        if (res.confirm) {
+          const orders = wx.getStorageSync('orders') || [];
+          const idx = orders.findIndex(o => o._id === this.data.orderId);
+          if (idx >= 0) {
+            var order = orders[idx];
+            order.status = 'cancelled';
+            order.cancelTime = new Date().toISOString();
+            // 通知所有已搭乘的乘客
+            var passengers = order.passengers || [];
+            passengers.forEach(function (p) {
+              messageUtil.addMessage('order_cancelled', '行程已取消', '车主取消了行程', order._id, p.userId);
+            });
+            if (!passengers.length && order.passengerId) {
+              messageUtil.addMessage('order_cancelled', '行程已取消', '车主取消了行程', order._id, order.passengerId);
+            }
+            wx.setStorageSync('orders', orders);
+          }
+          wx.showToast({ title: '已取消', icon: 'success' });
+          setTimeout(() => { wx.navigateBack(); }, 1500);
         }
       }
     });
@@ -300,8 +406,86 @@ Page({
     }
   },
 
+  goBackHome: function () {
+    wx.switchTab({ url: '/pages/index/index' });
+  },
+
   onUnload: function () {
-    // 停止位置监听
+    this.stopPolling();
     wx.stopLocationUpdate();
-  }
+  },
+
+  startPolling: function () {
+    this.stopPolling();
+    var self = this;
+    this._pollTimer = setInterval(function () {
+      var order = self.data.order;
+      if (!order || order.status !== 'pending') {
+        self.stopPolling();
+        return;
+      }
+      var orders = wx.getStorageSync('orders') || [];
+      var latest = orders.find(function (o) { return o._id === self.data.orderId; });
+      if (latest && latest.status !== 'pending') {
+        self.loadOrder();
+        self.stopPolling();
+        var isDriverTrip = latest.type === 'driver_trip';
+        if (isDriverTrip && latest.passengerName) {
+          wx.showModal({
+            title: '有乘客搭乘',
+            content: latest.passengerName + ' 申请搭乘您的行程',
+            showCancel: false,
+            confirmText: '查看'
+          });
+        } else if (!isDriverTrip && latest.driverName) {
+          wx.showModal({
+            title: '车主已接单',
+            content: latest.driverName + ' 已接您的订单',
+            showCancel: false,
+            confirmText: '查看'
+          });
+        }
+      }
+    }, 3000);
+  },
+
+  stopPolling: function () {
+    if (this._pollTimer) {
+      clearInterval(this._pollTimer);
+      this._pollTimer = null;
+    }
+  },
+
+  onRatingChange: function (e) {
+    var star = e.currentTarget.dataset.star;
+    this.setData({ rating: star });
+  },
+
+  submitRating: function () {
+    var rating = this.data.rating;
+    if (rating <= 0) return;
+
+    var orders = wx.getStorageSync('orders') || [];
+    var idx = orders.findIndex(function (o) { return o._id === this.data.orderId; }.bind(this));
+    if (idx >= 0) {
+      orders[idx].rating = rating;
+      wx.setStorageSync('orders', orders);
+    }
+    this.setData({ hasRated: true });
+    wx.showToast({ title: '评价成功', icon: 'success' });
+  },
+
+  onShareAppMessage: function () {
+    var order = this.data.order;
+    var title = '';
+    if (order.type === 'driver_trip') {
+      title = (order.driverName || '') + ' 发布了行程：' + (order.startLocation ? order.startLocation.name : '') + ' → ' + (order.endLocation ? order.endLocation.name : '');
+    } else {
+      title = (order.passengerName || '') + ' 的搭车请求：' + (order.startLocation ? order.startLocation.name : '') + ' → ' + (order.endLocation ? order.endLocation.name : '');
+    }
+    return {
+      title: title,
+      path: '/pages/order/order?id=' + this.data.orderId
+    };
+  },
 });

@@ -1,14 +1,9 @@
 <!-- components/weather-card/weather-card.wxml -->
 <view class="weather-card {{isBadWeather ? 'bad-weather' : 'good-weather'}}">
-  <!-- 背景装饰层 -->
+  <!-- 背景 -->
   <view class="bg-decoration">
-    <view class="circle circle-1"></view>
-    <view class="circle circle-2"></view>
-    <view class="circle circle-3"></view>
     <view class="gradient-overlay"></view>
-    <!-- 新增：波浪装饰 -->
-    <view class="wave wave-1"></view>
-    <view class="wave wave-2"></view>
+    <image class="weather-logo-watermark" src="/images/logo.png" mode="aspectFit" />
   </view>
 
   <!-- 主内容区 -->
@@ -17,7 +12,6 @@
     <view class="weather-header">
       <view class="weather-icon-wrapper">
         <text class="weather-icon">{{weatherIcon}}</text>
-        <view class="icon-glow"></view>
       </view>
 
       <view class="temperature-section">
@@ -68,6 +62,4 @@
     </view>
   </view>
 
-  <!-- 底部装饰线 -->
-  <view class="bottom-accent"></view>
 </view>

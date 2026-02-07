@@ -5,15 +5,29 @@
   padding-bottom: 180rpx;
 }
 
+/* 背景建筑水印 */
+.bg-logo-watermark {
+  position: fixed;
+  bottom: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 1000rpx;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* 主操作区 */
 .action-section {
   padding: 0 var(--spacing-md);
+  margin-top: var(--spacing-md);
   margin-bottom: var(--spacing-lg);
 }
 
 .main-action {
   padding: 0;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: linear-gradient(135deg, #1E3A7B 0%, #2B5EA7 100%);
   border: none;
   position: relative;
   overflow: hidden;
@@ -24,17 +38,12 @@
 }
 
 .main-action.driver-action {
-  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  background: linear-gradient(135deg, #2B5EA7 0%, #4A8FD4 100%);
 }
 
-.action-bg-decoration {
-  position: absolute;
-  top: -30%;
-  right: -10%;
-  width: 200rpx;
-  height: 200rpx;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
+.main-action:active {
+  transform: scale(0.98);
+  opacity: 0.95;
 }
 
 .action-content {
@@ -93,11 +102,6 @@
   padding-right: var(--spacing-lg);
   position: relative;
   z-index: 1;
-}
-
-.action-desc {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-tertiary);
 }
 
 .quick-actions {
@@ -170,16 +174,7 @@
   position: relative;
 }
 
-.order-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: var(--spacing-lg);
-  bottom: var(--spacing-lg);
-  width: 6rpx;
-  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-  border-radius: var(--radius-full);
-}
+/* order items - no left border decoration */
 
 .order-header {
   display: flex;
@@ -239,13 +234,11 @@
 }
 
 .route-dot.start {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
-  box-shadow: 0 2rpx 8rpx rgba(46, 139, 87, 0.3);
+  background: #2B5EA7;
 }
 
 .route-dot.end {
-  background: linear-gradient(135deg, var(--color-error), #F87171);
-  box-shadow: 0 2rpx 8rpx rgba(239, 68, 68, 0.3);
+  background: #E8913A;
 }
 
 .route-name {
@@ -257,7 +250,7 @@
 .route-line {
   width: 60rpx;
   height: 2rpx;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-error));
+  background: var(--color-border);
   position: relative;
   flex-shrink: 0;
 }
@@ -366,6 +359,13 @@
   font-weight: var(--font-weight-bold);
 }
 
+.rank-rating {
+  font-size: var(--font-size-sm);
+  color: #F59E0B;
+  font-weight: var(--font-weight-medium);
+  margin-right: var(--spacing-sm);
+}
+
 /* 空状态 */
 .empty-state {
   display: flex;
@@ -386,4 +386,113 @@
 .empty-text {
   font-size: var(--font-size-base);
   color: var(--color-text-tertiary);
+}
+
+/* 我的进行中订单 */
+.active-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.active-order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.active-order-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.active-order-route {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active-order-time {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-top: 4rpx;
+}
+
+.active-order-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.active-order-status {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+}
+
+.active-order-status.status-pending {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.active-order-status.status-accepted {
+  background: #DBEAFE;
+  color: #2563EB;
+}
+
+.active-order-status.status-ongoing {
+  background: #D1FAE5;
+  color: #059669;
+}
+
+.active-order-arrow {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-tertiary);
+}
+
+/* 可搭乘行程 */
+.trip-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.trip-car {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-tertiary);
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-sm);
+}
+
+.trip-seats {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.btn-join {
+  margin-top: var(--spacing-md);
+  background: linear-gradient(135deg, #E8913A, #F0A854);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  height: 80rpx;
+  line-height: 80rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-join:active {
+  background: linear-gradient(135deg, #D07A2E, #E8913A);
+  transform: scale(0.98);
 }

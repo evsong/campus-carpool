@@ -36,13 +36,25 @@
     "minifyWXSS": true,
     "disableUseStrict": false,
     "showES6CompileOption": false,
-    "useCompilerPlugins": false
+    "useCompilerPlugins": false,
+    "compileWorklet": false,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
   },
   "compileType": "miniprogram",
   "libVersion": "2.25.0",
-  "appid": "your-appid-here",
+  "appid": "wxf3a0f97dbb389ff5",
   "projectname": "campus-carpool",
-  "description": "校园拼车助手小程序",
+  "description": "邮伴出行小程序",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
-  "condition": {}
+  "condition": {},
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
 }

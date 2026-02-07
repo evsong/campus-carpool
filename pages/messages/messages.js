@@ -1,10 +1,12 @@
 // pages/messages/messages.js
 const app = getApp();
 const util = require('../../utils/util.js');
+const messageUtil = require('../../utils/message.js');
 
 Page({
   data: {
-    messages: []
+    messages: [],
+    hasUnread: false
   },
 
   onLoad: function () {
@@ -23,26 +25,22 @@ Page({
 
   loadMessages: function () {
     return new Promise((resolve) => {
-      const db = wx.cloud.database();
-
-      db.collection('messages')
-        .orderBy('createTime', 'desc')
-        .limit(50)
-        .get()
-        .then(res => {
-          const messages = res.data.map(msg => {
-            return {
-              ...msg,
-              icon: this.getMessageIcon(msg.type),
-              timeText: this.formatMessageTime(msg.createTime)
-            };
-          });
-          this.setData({ messages });
-          resolve();
-        })
-        .catch(() => {
-          resolve();
-        });
+      const allMessages = wx.getStorageSync('messages') || [];
+      const userInfo = app.globalData.userInfo;
+      const userId = userInfo ? userInfo._id : '';
+      const messages = allMessages
+        .filter(msg => !msg.userId || msg.userId === userId)
+        .sort((a, b) => new Date(b.createTime) - new Date(a.createTime))
+        .slice(0, 50)
+        .map(msg => ({
+          ...msg,
+          icon: this.getMessageIcon(msg.type),
+          timeText: this.formatMessageTime(msg.createTime)
+        }));
+      var hasUnread = messages.some(m => !m.isRead);
+      this.setData({ messages, hasUnread });
+      messageUtil.updateTabBarBadge();
+      resolve();
     });
   },
 
@@ -52,6 +50,7 @@ Page({
       'order_accepted': '✅',
       'driver_arrived': '📍',
       'order_completed': '🎉',
+      'order_cancelled': '❌',
       'weather_alert': '⛈️'
     };
     return iconMap[type] || '📢';
@@ -86,10 +85,13 @@ Page({
 
     // 标记为已读
     if (messageId) {
-      const db = wx.cloud.database();
-      db.collection('messages').doc(messageId).update({
-        data: { isRead: true }
-      });
+      const allMessages = wx.getStorageSync('messages') || [];
+      const idx = allMessages.findIndex(m => m._id === messageId);
+      if (idx >= 0) {
+        allMessages[idx].isRead = true;
+        wx.setStorageSync('messages', allMessages);
+        messageUtil.updateTabBarBadge();
+      }
     }
 
     // 跳转到订单详情
@@ -98,5 +100,13 @@ Page({
         url: `/pages/order/order?id=${orderId}`
       });
     }
+  },
+
+  markAllRead: function () {
+    const userInfo = app.globalData.userInfo;
+    const userId = userInfo ? userInfo._id : '';
+    messageUtil.markAllRead(userId);
+    this.loadMessages();
+    wx.showToast({ title: '已全部标为已读', icon: 'success' });
   }
 });

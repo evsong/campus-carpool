@@ -1,6 +1,8 @@
 // pages/request/request.js
 const app = getApp();
 const util = require('../../utils/util.js');
+const messageUtil = require('../../utils/message.js');
+const routeHistory = require('../../utils/route-history.js');
 
 Page({
   data: {
@@ -21,7 +23,14 @@ Page({
     recommendedLocation: null,
     showLocationModal: false,
     selectingType: '', // 'start' or 'end'
-    submitting: false
+    submitting: false,
+    recentRoutes: [],
+    quickLocations: [
+      { id: 3, name: '公共实验楼前门', short: '公共实验楼', latitude: 0, longitude: 0 },
+      { id: 9, name: '专享楼A栋门口', short: '专享楼', latitude: 0, longitude: 0 },
+      { id: 11, name: '教师公寓一区', short: '公寓1区', latitude: 0, longitude: 0 },
+      { id: 12, name: '教师公寓二区', short: '公寓2区', latitude: 0, longitude: 0 }
+    ]
   },
 
   onLoad: function () {
@@ -34,7 +43,8 @@ Page({
       locations,
       today,
       scheduleDate: today,
-      scheduleTime: currentTime
+      scheduleTime: currentTime,
+      recentRoutes: routeHistory.getRecentRoutes()
     });
 
     this.getCurrentLocation();
@@ -78,15 +88,12 @@ Page({
   },
 
   checkWeather: function () {
-    wx.cloud.callFunction({
-      name: 'getWeather',
-      success: res => {
-        if (res.result && res.result.weather) {
-          const isBadWeather = util.isBadWeather(res.result.weather);
-          this.setData({ isBadWeather });
-        }
-      }
-    });
+    // 从首页缓存的天气数据判断
+    const weather = app.globalData.weather;
+    if (weather) {
+      const isBadWeather = util.isBadWeather(weather);
+      this.setData({ isBadWeather });
+    }
   },
 
   selectStart: function () {
@@ -124,6 +131,27 @@ Page({
 
   closeModal: function () {
     this.setData({ showLocationModal: false });
+  },
+
+  quickSelectStart: function (e) {
+    this.setData({ startLocation: e.currentTarget.dataset.location });
+    this.updateMarkers();
+  },
+
+  quickSelectEnd: function (e) {
+    this.setData({ endLocation: e.currentTarget.dataset.location });
+    this.updateMarkers();
+  },
+
+  selectRecentRoute: function (e) {
+    var route = e.currentTarget.dataset.route;
+    var locations = this.data.locations;
+    var start = locations.find(function (l) { return l.id === route.startId; });
+    var end = locations.find(function (l) { return l.id === route.endId; });
+    if (start && end) {
+      this.setData({ startLocation: start, endLocation: end });
+      this.updateMarkers();
+    }
   },
 
   preventMove: function () {
@@ -221,11 +249,12 @@ Page({
   },
 
   onSubmit: function () {
+    if (this.data.submitting) return;
     if (!this.validateForm()) return;
 
     this.setData({ submitting: true });
 
-    const { startLocation, endLocation, isImmediate, scheduleDate, scheduleTime, remark } = this.data;
+    const { startLocation, endLocation, isImmediate, scheduleDate, scheduleTime, remark, isBadWeather } = this.data;
     const userInfo = app.globalData.userInfo;
 
     let departureTime;
@@ -235,45 +264,54 @@ Page({
       departureTime = new Date(`${scheduleDate} ${scheduleTime}`);
     }
 
-    wx.cloud.callFunction({
-      name: 'createOrder',
-      data: {
-        startLocation,
-        endLocation,
-        isImmediate,
-        departureTime: departureTime.toISOString(),
-        remark,
-        passengerName: userInfo.name,
-        passengerPhone: userInfo.phone,
-        passengerDepartment: userInfo.department
+    const order = {
+      _id: 'order_' + Date.now(),
+      startLocation,
+      endLocation,
+      isImmediate,
+      departureTime: departureTime.toISOString(),
+      departureTimeText: isImmediate ? '即时出发' : util.formatDateTime(departureTime),
+      remark,
+      status: 'pending',
+      passengerId: userInfo._id,
+      passengerName: userInfo.name,
+      passengerPhone: userInfo.phone,
+      passengerDepartment: userInfo.department,
+      passengerAvatarUrl: userInfo.avatarUrl || '',
+      weather: {
+        type: app.globalData.weather ? app.globalData.weather.type : '',
+        temperature: app.globalData.weather ? app.globalData.weather.temperature : '',
+        isBadWeather: isBadWeather
       },
-      success: res => {
-        this.setData({ submitting: false });
+      createTime: new Date().toISOString()
+    };
 
-        if (res.result.success) {
-          wx.showToast({
-            title: '请求已发送',
-            icon: 'success',
-            duration: 1500
-          });
+    // 保存到本地存储
+    const orders = wx.getStorageSync('orders') || [];
+    orders.unshift(order);
+    wx.setStorageSync('orders', orders);
 
-          setTimeout(() => {
-            wx.navigateTo({
-              url: `/pages/order/order?id=${res.result.orderId}`
-            });
-          }, 1500);
-        } else {
-          wx.showToast({
-            title: res.result.message || '发送失败',
-            icon: 'none'
-          });
-        }
-      },
-      fail: err => {
-        console.error('创建订单失败', err);
-        this.setData({ submitting: false });
-        wx.showToast({ title: '发送失败，请重试', icon: 'none' });
-      }
+    // 保存常用路线
+    routeHistory.saveRoute(startLocation, endLocation);
+
+    // 生成消息通知（广播给所有车主，不指定userId）
+    messageUtil.addMessage('new_order', '新搭车请求', userInfo.name + ' 发起了搭车请求：' + startLocation.name + '→' + endLocation.name, order._id, '');
+
+    // 请求订阅消息权限（模板ID需在小程序后台配置后替换）
+    messageUtil.requestSubscribe(['ORDER_ACCEPTED_TMPL_ID', 'ORDER_STATUS_TMPL_ID']);
+
+    this.setData({ submitting: false });
+
+    wx.showToast({
+      title: '请求已发送',
+      icon: 'success',
+      duration: 1500
     });
+
+    setTimeout(() => {
+      wx.navigateTo({
+        url: '/pages/order/order?id=' + order._id
+      });
+    }, 1500);
   }
 });

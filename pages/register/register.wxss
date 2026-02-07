@@ -118,8 +118,8 @@
 }
 
 .role-option.active {
-  background: linear-gradient(135deg, var(--color-primary-bg), #E8F5E9);
-  border-color: var(--color-primary);
+  background: #EDF3FA;
+  border-color: #2B5EA7;
 }
 
 .role-option.active::before {
@@ -129,7 +129,7 @@
   right: 8rpx;
   width: 32rpx;
   height: 32rpx;
-  background: var(--color-primary);
+  background: #2B5EA7;
   border-radius: 50%;
   color: var(--color-text-inverse);
   font-size: 18rpx;
@@ -139,12 +139,12 @@
 }
 
 .role-option.driver.active {
-  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
-  border-color: var(--color-info);
+  background: #EDF3FA;
+  border-color: #1E3A7B;
 }
 
 .role-option.driver.active::before {
-  background: var(--color-info);
+  background: #1E3A7B;
 }
 
 .role-icon {
@@ -165,11 +165,11 @@
 }
 
 .role-option.active .role-name {
-  color: var(--color-primary);
+  color: #2B5EA7;
 }
 
 .role-option.driver.active .role-name {
-  color: var(--color-info);
+  color: #1E3A7B;
 }
 
 /* 底部区域 */
@@ -216,4 +216,67 @@
   background: var(--color-bg-tertiary);
   color: var(--color-text-tertiary);
   box-shadow: none;
+}
+
+/* 头像选择 */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+}
+
+.avatar-section .form-label {
+  align-self: flex-start;
+}
+
+.avatar-picker {
+  margin-top: var(--spacing-sm);
+}
+
+.avatar-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  line-height: normal;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--color-primary);
+}
+
+.avatar-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  border: 4rpx dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-placeholder-icon {
+  font-size: 48rpx;
+  color: var(--color-text-tertiary);
+  line-height: 1;
+}
+
+.avatar-placeholder-text {
+  font-size: 20rpx;
+  color: var(--color-text-tertiary);
+  margin-top: 4rpx;
 }

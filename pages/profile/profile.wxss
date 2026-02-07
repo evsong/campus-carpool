@@ -5,36 +5,29 @@
   padding-bottom: var(--spacing-xl);
 }
 
+/* 背景建筑水印 */
+.bg-watermark {
+  position: fixed;
+  bottom: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 1000rpx;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* 个人信息卡片 */
 .profile-card {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: linear-gradient(135deg, #1E3A7B 0%, #2B5EA7 100%);
   padding: var(--spacing-xl) var(--spacing-lg);
   color: var(--color-text-inverse);
   position: relative;
   overflow: hidden;
 }
 
-.profile-card::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -30%;
-  width: 400rpx;
-  height: 400rpx;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-}
-
-.profile-card::after {
-  content: '';
-  position: absolute;
-  bottom: -30%;
-  left: -20%;
-  width: 300rpx;
-  height: 300rpx;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 50%;
-}
+/* decorative circles removed */
 
 .profile-header {
   display: flex;
@@ -56,6 +49,27 @@
   font-weight: var(--font-weight-bold);
   margin-right: var(--spacing-lg);
   border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-img {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  margin-right: var(--spacing-lg);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.profile-logo-watermark {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400rpx;
+  height: 400rpx;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .user-info {
@@ -83,7 +97,7 @@
 }
 
 .role-badge.driver {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(96, 165, 250, 0.9));
+  background: rgba(74, 143, 212, 0.9);
 }
 
 /* 积分区域 */
@@ -153,12 +167,19 @@
   padding-right: var(--spacing-md);
 }
 
-.menu-icon {
-  font-size: var(--font-size-lg);
+.menu-icon-circle {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
   margin-right: var(--spacing-md);
-  width: 44rpx;
-  text-align: center;
+  flex-shrink: 0;
 }
+
+.menu-icon-circle.blue { background: #2B5EA7; }
+.menu-icon-circle.orange { background: #E8913A; }
+.menu-icon-circle.teal { background: #10B981; }
+.menu-icon-circle.gray { background: #9A9AAE; }
+.menu-icon-circle.green { background: #4A8FD4; }
 
 .menu-text {
   flex: 1;
@@ -204,9 +225,13 @@
   padding: var(--spacing-lg);
 }
 
-.exchange-icon {
-  font-size: 64rpx;
+.exchange-icon-circle {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #E8913A;
   margin-right: var(--spacing-md);
+  flex-shrink: 0;
 }
 
 .exchange-content {

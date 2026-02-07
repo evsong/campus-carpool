@@ -1,0 +1,222 @@
+/* pages/edit-profile/edit-profile.wxss */
+.container {
+  min-height: 100vh;
+  padding: var(--spacing-md) var(--spacing-lg);
+  padding-bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom));
+  background-color: var(--color-bg-secondary);
+  box-sizing: border-box;
+}
+
+.form-card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-sm) var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-item {
+  padding: var(--spacing-xs) 0;
+}
+
+.form-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 4rpx;
+  font-weight: var(--font-weight-medium);
+}
+
+.required {
+  color: var(--color-error);
+  margin-left: 4rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 72rpx;
+  padding: 0 var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.form-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 72rpx;
+  padding: 0 var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+
+.arrow {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+/* 角色选择 */
+.role-selector {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.role-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-xs);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+  transition: all var(--transition-normal);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.role-option.active {
+  background: #EDF3FA;
+  border-color: #2B5EA7;
+}
+
+.role-option.active::before {
+  content: '✓';
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #2B5EA7;
+  border-radius: 50%;
+  color: var(--color-text-inverse);
+  font-size: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-option.driver.active {
+  background: #EDF3FA;
+  border-color: #1E3A7B;
+}
+
+.role-option.driver.active::before {
+  background: #1E3A7B;
+}
+
+.role-icon {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+}
+
+.role-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.role-desc {
+  font-size: 20rpx;
+  color: var(--color-text-tertiary);
+  margin-top: 2rpx;
+}
+
+.role-option.active .role-name {
+  color: #2B5EA7;
+}
+
+.role-option.driver.active .role-name {
+  color: #1E3A7B;
+}
+
+/* 头像选择 */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+}
+
+.avatar-section .form-label {
+  align-self: flex-start;
+}
+
+.avatar-picker {
+  margin-top: var(--spacing-sm);
+}
+
+.avatar-btn {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  line-height: normal;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--color-primary);
+}
+
+.avatar-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  border: 4rpx dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-placeholder-icon {
+  font-size: 48rpx;
+  color: var(--color-text-tertiary);
+  line-height: 1;
+}
+
+.avatar-placeholder-text {
+  font-size: 20rpx;
+  color: var(--color-text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 保存按钮 */
+.btn-save {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  margin-top: var(--spacing-xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-save:active {
+  transform: scale(0.98);
+}

@@ -1,9 +1,14 @@
 <!--pages/profile/profile.wxml-->
 <view class="container">
+  <!-- 背景建筑水印 -->
+  <image class="bg-watermark" src="/images/bupt.png" mode="aspectFit" />
+
   <!-- 用户信息卡片 -->
   <view class="profile-card">
+    <image class="profile-logo-watermark" src="/images/logo.png" mode="aspectFit" />
     <view class="profile-header">
-      <view class="avatar">{{userInfo.name ? userInfo.name[0] : '?'}}</view>
+      <image wx:if="{{userInfo.avatarUrl}}" class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar">{{userInfo.name ? userInfo.name[0] : '?'}}</view>
       <view class="user-info">
         <view class="user-name">{{userInfo.name}}</view>
         <view class="user-dept">{{userInfo.department}}</view>
@@ -16,12 +21,12 @@
     <!-- 积分信息 -->
     <view class="points-section">
       <view class="points-item">
-        <view class="points-value">{{userInfo.points || 0}}</view>
+        <view class="points-value">{{totalPoints}}</view>
         <view class="points-label">总积分</view>
       </view>
       <view class="points-divider"></view>
       <view class="points-item">
-        <view class="points-value">{{userInfo.monthPoints || 0}}</view>
+        <view class="points-value">{{monthPoints}}</view>
         <view class="points-label">本月积分</view>
       </view>
       <view class="points-divider"></view>
@@ -35,19 +40,19 @@
   <!-- 功能列表 -->
   <view class="menu-section card">
     <view class="menu-item" bindtap="goToHistory">
-      <text class="menu-icon">📋</text>
+      <view class="menu-icon-circle blue"></view>
       <text class="menu-text">历史记录</text>
       <text class="menu-arrow">›</text>
     </view>
 
     <view class="menu-item" bindtap="switchRole">
-      <text class="menu-icon">🔄</text>
+      <view class="menu-icon-circle orange"></view>
       <text class="menu-text">切换为{{isDriver ? '乘客' : '车主'}}</text>
       <text class="menu-arrow">›</text>
     </view>
 
     <view class="menu-item" bindtap="editProfile">
-      <text class="menu-icon">✏️</text>
+      <view class="menu-icon-circle teal"></view>
       <text class="menu-text">编辑资料</text>
       <text class="menu-arrow">›</text>
     </view>
@@ -71,13 +76,13 @@
   <!-- 设置 -->
   <view class="menu-section card">
     <view class="menu-item" bindtap="showAbout">
-      <text class="menu-icon">ℹ️</text>
+      <view class="menu-icon-circle gray"></view>
       <text class="menu-text">关于我们</text>
       <text class="menu-arrow">›</text>
     </view>
 
     <view class="menu-item" bindtap="contactAdmin">
-      <text class="menu-icon">📞</text>
+      <view class="menu-icon-circle green"></view>
       <text class="menu-text">联系管理员</text>
       <text class="menu-arrow">›</text>
     </view>
@@ -85,7 +90,7 @@
 
   <!-- 积分兑换入口 -->
   <view class="exchange-card card">
-    <view class="exchange-icon">🎁</view>
+    <view class="exchange-icon-circle"></view>
     <view class="exchange-content">
       <view class="exchange-title">积分兑换</view>
       <view class="exchange-desc">敬请期待，更多福利即将上线</view>

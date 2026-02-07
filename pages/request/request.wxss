@@ -5,16 +5,36 @@
   padding-bottom: 200rpx;
 }
 
-.header {
-  padding: var(--spacing-lg);
-  background: var(--color-bg-primary);
-  border-bottom: 1rpx solid var(--color-border-light);
+/* 常用路线 */
+.recent-routes {
+  padding: var(--spacing-md) var(--spacing-md) 0;
 }
 
-.title {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+.recent-routes-title {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.recent-routes-scroll {
+  white-space: nowrap;
+}
+
+.recent-route-tag {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  margin-right: var(--spacing-sm);
+  border: 1rpx solid var(--color-primary);
+}
+
+.recent-route-tag:active {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
 }
 
 /* 地图 */
@@ -53,6 +73,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
+  flex-shrink: 0;
 }
 
 .location-dot {
@@ -63,13 +84,11 @@
 }
 
 .location-dot.start {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
-  box-shadow: 0 2rpx 8rpx rgba(46, 139, 87, 0.3);
+  background: #2B5EA7;
 }
 
 .location-dot.end {
-  background: linear-gradient(135deg, var(--color-error), #F87171);
-  box-shadow: 0 2rpx 8rpx rgba(239, 68, 68, 0.3);
+  background: #E8913A;
 }
 
 .time-icon,
@@ -87,6 +106,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
+  white-space: nowrap;
 }
 
 .form-value {
@@ -126,34 +146,67 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* 预约时间 */
-.schedule-picker {
+/* 快捷地点标签 */
+.quick-locations {
   display: flex;
-  gap: var(--spacing-lg);
-  padding-top: 0;
-  border-bottom: none;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding: 0 0 var(--spacing-md);
+  border-bottom: 1rpx solid var(--color-border-light);
 }
 
-.picker-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.quick-chip {
+  padding: var(--spacing-xs) var(--spacing-md);
   background: var(--color-bg-tertiary);
-  padding: var(--spacing-md) var(--spacing-lg);
-  border-radius: var(--radius-md);
-  border: 1rpx solid var(--color-border-light);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border: 2rpx solid transparent;
+  transition: all var(--transition-fast);
 }
 
-.picker-label {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
-}
-
-.picker-value {
-  font-size: var(--font-size-md);
-  color: var(--color-text-primary);
+.quick-chip.active {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
   font-weight: var(--font-weight-medium);
-  margin-top: var(--spacing-xs);
+}
+
+/* 预约时间 */
+.time-form-item {
+  border-bottom: 1rpx solid var(--color-border-light);
+}
+
+.schedule-row {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: 0 0 var(--spacing-lg);
+  border-bottom: 1rpx solid var(--color-border-light);
+}
+
+.schedule-picker-wrap {
+  flex: 1;
+}
+
+.schedule-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-primary-bg);
+  border-radius: var(--radius-md);
+  border: 2rpx solid var(--color-primary);
+}
+
+.schedule-chip-icon {
+  font-size: var(--font-size-base);
+}
+
+.schedule-chip-text {
+  font-size: var(--font-size-base);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
 }
 
 /* 备注 */

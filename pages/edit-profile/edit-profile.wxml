@@ -1,0 +1,74 @@
+<!--pages/edit-profile/edit-profile.wxml-->
+<view class="container">
+  <view class="form-card card">
+    <!-- 头像 -->
+    <view class="form-item avatar-section">
+      <view class="form-label">头像</view>
+      <view class="avatar-picker">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{avatarUrl}}" class="avatar-preview" src="{{avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar-placeholder">
+            <text class="avatar-placeholder-icon">+</text>
+            <text class="avatar-placeholder-text">选择头像</text>
+          </view>
+        </button>
+      </view>
+    </view>
+
+    <!-- 姓名 -->
+    <view class="form-item">
+      <view class="form-label">姓名 <text class="required">*</text></view>
+      <input class="form-input" placeholder="请输入您的姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <view class="form-label">手机号 <text class="required">*</text></view>
+      <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+
+    <!-- 部门 -->
+    <view class="form-item">
+      <view class="form-label">部门/院系 <text class="required">*</text></view>
+      <input class="form-input" placeholder="请输入您的部门或院系" value="{{department}}" bindinput="onDepartmentInput" />
+    </view>
+
+    <!-- 角色选择 -->
+    <view class="form-item">
+      <view class="form-label">您的角色 <text class="required">*</text></view>
+      <view class="role-selector">
+        <view class="role-option {{role === 'passenger' ? 'active' : ''}}" bindtap="selectRole" data-role="passenger">
+          <view class="role-icon">🚶</view>
+          <view class="role-name">我没车</view>
+          <view class="role-desc">需要搭车</view>
+        </view>
+        <view class="role-option {{role === 'driver' ? 'active' : ''}} driver" bindtap="selectRole" data-role="driver">
+          <view class="role-icon">🚗</view>
+          <view class="role-name">我有车</view>
+          <view class="role-desc">可以接送</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 车主额外信息 -->
+    <block wx:if="{{role === 'driver'}}">
+      <view class="form-item">
+        <view class="form-label">车牌号</view>
+        <input class="form-input" placeholder="如：粤A12345" value="{{carNumber}}" bindinput="onCarNumberInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">可搭载人数</view>
+        <picker mode="selector" range="{{seatOptions}}" value="{{seatsIndex}}" bindchange="onSeatsChange">
+          <view class="form-picker">
+            <text>{{seatOptions[seatsIndex]}}人</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </block>
+  </view>
+
+  <button class="btn-save btn-primary" bindtap="onSave" loading="{{submitting}}">
+    保存修改
+  </button>
+</view>

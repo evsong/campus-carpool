@@ -2,20 +2,24 @@
   "pages": [
     "pages/index/index",
     "pages/request/request",
+    "pages/publish-trip/publish-trip",
     "pages/order/order",
     "pages/messages/messages",
     "pages/profile/profile",
-    "pages/register/register"
+    "pages/register/register",
+    "pages/history/history",
+    "pages/edit-profile/edit-profile",
+    "pages/feedback/feedback"
   ],
   "window": {
     "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#2E8B57",
-    "navigationBarTitleText": "校园拼车助手",
+    "navigationBarBackgroundColor": "#1E3A7B",
+    "navigationBarTitleText": "邮伴出行",
     "navigationBarTextStyle": "white"
   },
   "tabBar": {
-    "color": "#8A9B92",
-    "selectedColor": "#2E8B57",
+    "color": "#9A9AAE",
+    "selectedColor": "#2B5EA7",
     "backgroundColor": "#ffffff",
     "borderStyle": "black",
     "list": [

@@ -1,7 +1,11 @@
 <!--pages/messages/messages.wxml-->
 <view class="container">
+  <!-- 背景建筑水印 -->
+  <image class="bg-watermark" src="/images/bupt.png" mode="aspectFit" />
+
   <view class="header">
     <text class="title">消息通知</text>
+    <text class="mark-read-btn" wx:if="{{hasUnread}}" bindtap="markAllRead">全部已读</text>
   </view>
 
   <view class="message-list" wx:if="{{messages.length > 0}}">
